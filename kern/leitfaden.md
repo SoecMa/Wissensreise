@@ -44,6 +44,12 @@ Jeder Kurs bekommt auf seiner Startseite ein eigenes animiertes Titelbild, so wi
 - **`content/konfig.js`**: Name, ID und Uhrzeit der nächtlichen Aufgabe dieser App-Kopie. Nicht im Kern fest eintragen.
 - **Kern-Dateien** (`index.html`, `content/kern/…`) ändern Läufe nur, wenn es wirklich nicht anders geht, und nie die Sync-/Sicherungslogik (siehe „Fortschritt“).
 
+## Typografie: geschützte Leerzeichen und Zeichen, die zusammenbleiben
+- Die App setzt automatisch geschützte Leerzeichen (kein Zeilenumbruch) zwischen Zahl und Einheit bzw. Zeichen (60 ms, 90 %, 24. Mai 1844, 1 : 3, 5 × WpM, ≈ 90), in Abkürzungen (z. B., d. h., v. Chr.) und vor dreistelligen Zifferngruppen. Trotzdem beim Schreiben schon darauf achten; wo die Automatik nicht greift (z. B. „Kap. 3“, „Abb. 2“, Namen mit Initialen), selbst `&nbsp;` bzw. `\u00A0` setzen.
+- Zusammengehörige Ausdrücke, die nie umbrechen sollen, in `<span class="nw">…</span>` setzen. Keine geschützten Bindestriche (U+2011) verwenden – die Schrift hat dafür kein passendes Zeichen.
+- Kurse können eigene Umwandlungen anhängen: `App.typo.wrap.push({ re: /…/g, html: m => '…' })` in `kurs.js` (Beispiel: Morsezeichen werden als gleich hohe Punkte und Striche gezeichnet und nie umbrochen, Klangsilben wie di-dah-dit bleiben zusammen). Texte in SVG werden nicht umgewandelt.
+- Symbole, deren Höhe in der Schrift unterschiedlich ist (z. B. · • – für Morsezeichen), nicht als Schriftzeichen nebeneinander setzen, sondern als gezeichnete Formen.
+
 ## Titelbild – so wird es richtig gut
 
 Gelernt aus Kosmos (Sonnensystem) und Klima (Erde → Weltkarte). Beide Titelbilder sind die Messlatte: So viel Liebe zum Detail, aber nicht mehr.

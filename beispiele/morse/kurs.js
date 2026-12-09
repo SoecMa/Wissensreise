@@ -14,6 +14,16 @@ M.KOCH = ['K', 'M', 'R', 'S', 'U', 'A', 'P', 'T', 'L', 'O', 'W', 'I', '.', 'N', 
 /* Klangsilben: dit = kurz, dah = lang; ein kurzes Element mitten im Zeichen klingt „di“ */
 M.sound = ch => { const c = M.CODE[ch] || ch; return c.split('').map((e, i) => e === '-' ? 'dah' : i === c.length - 1 ? 'dit' : 'di').join('-'); };
 M.pretty = ch => (M.CODE[ch] || ch).replace(/\./g, '•').replace(/-/g, '–').split('').join(' ');
+/* Morsezeichen im Text einheitlich zeichnen: Punkte und Striche als gleich hohe Formen statt Schriftzeichen
+   (· • und – sitzen in der Schrift auf unterschiedlicher Höhe), nie umbrechen. Klangsilben (di-dah-dit) nicht trennen. */
+(App.typo = App.typo || { wrap: [] }).wrap.push({
+  re: /\(?[·•–](?:[ \u00A0][·•–])+\)?|\b(?:di|dah|dit)(?:-(?:di|dah|dit))+\b/g,
+  html: m => {
+    if (/^d/.test(m)) return '<span class="nw">' + m + '</span>';
+    const a = m[0] === '(' ? '(' : '', z = m.slice(-1) === ')' ? ')' : '', el = m.slice(a.length, m.length - z.length).split(/[ \u00A0]/);
+    return '<span class="nw">' + a + '<span class="mc" role="img" aria-label="' + el.map(e => e === '–' ? 'Strich' : 'Punkt').join(' ') + '">' + el.map(e => e === '–' ? '<i class="l"></i>' : '<i class="d"></i>').join('') + '</span>' + z + '</span>';
+  }
+});
 
 /* Einstellungen (pro Gerät): Zeichentempo, effektives Tempo (Farnsworth), Tonhöhe */
 const SK = 'wr-morse-set', TK = 'wr-morse-stat';

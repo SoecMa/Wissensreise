@@ -198,6 +198,8 @@ mark.asked{background:none;color:inherit;text-decoration:underline dotted var(--
 .hand-row{flex-direction:row-reverse}body.hand-links .hand-row{flex-direction:row!important}
 body.hand-links .hand-key{order:-1}body.hand-links .hand-grid{grid-template-columns:1.3fr 1fr 1fr!important}
 body.schrift-gross #app{zoom:1.1}
+.nw{white-space:nowrap}
+.mc{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;vertical-align:.08em;margin:0 .05em}.mc i{display:block;background:currentColor;flex:none}.mc i.d{width:.34em;height:.34em;border-radius:50%}.mc i.l{width:1.05em;height:.22em;border-radius:.11em}
 </style>
 <link rel="stylesheet" href="content/eigene.css">
 </head>
@@ -969,7 +971,32 @@ function sheet(p,c){const nS=c?lexNewS(c,p).map(x=>x.titel):[];
 }
 
 /* ================= Start ================= */
-App.boot=()=>{render();connect()};
+/* ===== Typografie: geschützte Leerzeichen und Kurs-eigene Umwandlungen ======
+   Läuft über alle Texte, die in der App erscheinen (auch Widgets, Karten, Steckbriefe), außer in SVG, Eingabefeldern und Code.
+   Kurse können eigene Regeln anhängen: App.typo.wrap.push({re:/…/g, html:m=>'<span…>'}) – das Ergebnis ersetzt den Treffer als HTML. */
+App.typo=App.typo||{wrap:[]};
+const NB=' ',MON='Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember';
+const TYPO=[
+  [/(\d) (?=(?:%|‰|°|K\b|ms\b|s\b|min\b|h\b|km\b|m\b|cm\b|mm\b|µm|nm\b|kg\b|g\b|t\b|l\b|AE\b|Lj\b|WpM\b|Mio\.|Mrd\.|Bio\.|Jahren?\b|Tagen?\b|Uhr\b|Einheiten?\b|Prozent\b|Grad\b|Hz\b|kHz|MHz|kW\b|W\b|V\b|×|÷|:|x\b|mal\b|Mal\b|v\. Chr\.|n\. Chr\.|Lichtjahren?\b|Kilometern?\b|Metern?\b|Sekunden?\b|Minuten?\b|Stunden?\b|Wochen?\b|Lektionen\b|Fragen\b|Karten\b))/g,'$1'+NB],
+  [/\b([zdusvn])\. (?=(?:B|h|a|Chr|o|u|T)\.)/g,'$1.'+NB],
+  [new RegExp('(\\d{1,2}\\.) (?=(?:'+MON+')\\b)','g'),'$1'+NB],
+  [new RegExp('\\b('+MON+') (?=\\d)','g'),'$1'+NB],
+  [/([×÷≈~<>≤≥±]) (?=\S)/g,'$1'+NB],
+  [/(\S) (?=[×÷=]\s)/g,'$1'+NB],
+  [/(\d) (?=\d{3}\b)/g,'$1'+NB],
+  [/(\d\u00A0:) (?=\d)/g,'$1'+NB]
+];
+const TSKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','CODE','PRE','svg','text','tspan']);
+function typoText(t){const p=t.parentNode;if(!p||p.closest&&p.closest('svg,textarea,input,code,pre,.mc,.nw,[data-notypo]'))return;let v=t.data;if(!/\S/.test(v))return;
+  let w=v;for(const[re,r]of TYPO)w=w.replace(re,r);if(w!==v){t.data=w;v=w}
+  for(const x of App.typo.wrap){x.re.lastIndex=0;if(!x.re.test(v))continue;x.re.lastIndex=0;
+    const span=document.createElement('span');span.innerHTML=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(x.re,m=>x.html(m.replace(/&amp;/g,'&')));
+    const frag=document.createDocumentFragment();while(span.firstChild)frag.appendChild(span.firstChild);p.replaceChild(frag,t);return}}
+function typo(root){if(!root)return;if(root.nodeType===3){typoText(root);return}if(root.nodeType!==1||TSKIP.has(root.nodeName)||root.closest&&root.closest('svg'))return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let n;while(n=tw.nextNode())L.push(n);L.forEach(typoText)}
+App.typoRun=typo;
+try{new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(typo)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+App.boot=()=>{render();typo(A);connect()};
 }
 </script>
 <script>
