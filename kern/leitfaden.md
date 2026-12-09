@@ -215,6 +215,8 @@ Schaubilder, Animationen und Steckbriefe müssen inhaltlich stimmen und auf dem 
    - Befunde beheben, neu screenshoten, erst dann veröffentlichen.
 4. In der Zusammenfassung kurz nennen, was die optische Prüfung gefunden hat.
 
+**HTML-Struktur prüfen (Pflicht, seit 09.12.):** Jede Wochenseite auch in dem Zustand ansehen, in dem alle Lektionen erledigt und das Wochenquiz **bestanden** ist (Merkzettel unten!). Per Skript prüfen, dass nirgends `h1`, `h2`, `table`, `.card` oder ein Knopf in einem `button` steckt – das ist das Zeichen für ein nicht geschlossenes Element (so war zweimal der Merkzettel in den Quiz-Knopf gerutscht). `werkzeuge/selbsttest.py` aus dem Kern-Repository macht das automatisch.
+
 ## Maßstab: Größen dürfen vergrößert werden, Abstände nicht
 - **Müssen stimmen:** Abstände, Positionen, Reihenfolgen, Bahnen, Richtungen (von Norden gesehen gegen den Uhrzeigersinn) und Geschwindigkeitsverhältnisse.
 - **Dürfen vergrößert werden:** Planeten, Monde, Sonne, Sterne – damit man sie erkennt. Die Größenreihenfolge untereinander muss stimmen: Sonne > Jupiter > Saturn > Uranus ≈ Neptun > Erde ≈ Venus > Mars > Merkur > Mond. Nutze dafür die gemeinsamen Größen in allen Schaubildern.

@@ -12,7 +12,9 @@ Aufruf:
 Prüft:
   1. Die App lädt ohne JavaScript-Fehler.
   2. Nach dem Laden sind erledigte Lektionen, Karten und Fragen auf dem (nachgebauten) Server unverändert oder mehr – nie weniger.
-  3. Kursübersicht, jede Kursseite, Karten, Lexikon und Fragen lassen sich öffnen.
+  3. Kursübersicht, jede Kursseite, jede Wochenseite, Karten, Lexikon und Fragen lassen sich öffnen;
+     nirgends stecken Überschriften, Tabellen oder Karten in einem Knopf (nicht geschlossenes HTML).
+     Tipp: Den Test zusätzlich mit einem Stand laufen lassen, in dem Wochenquiz bestanden sind.
   4. Ein frisches Gerät (leerer Browser-Speicher) überschreibt den Server-Stand nicht.
 Exit-Code 0 = bestanden, 1 = durchgefallen.
 Benötigt: pip install playwright && playwright install chromium
@@ -61,9 +63,20 @@ async def main(app, standdatei):
         for h in ['karten', 'lexikon', 'fragen', 'kurse']:
             await A.evaluate(f"location.hash='#{h}'"); await A.wait_for_timeout(1200)
         kurse = await A.evaluate("[...document.querySelectorAll('.kh[data-k]')].map(b=>b.dataset.k)")
+        # Kaputtes HTML erkennen: Überschriften, Tabellen oder Karten dürfen nie in einem Knopf landen
+        KAPUTT = "document.querySelectorAll('button h1,button h2,button table,button .card,button button').length"
+        async def pruefe(wo):
+            n = await A.evaluate(KAPUTT)
+            if n: fehler.append(f'{wo}: {n} Element(e) stecken in einem Knopf (nicht geschlossenes HTML)')
+        await pruefe('Kursübersicht')
         for k in kurse:
             await A.evaluate("location.hash='#kurse'"); await A.wait_for_timeout(800)
             await A.locator(f'.kh[data-k="{k}"]').click(); await A.wait_for_timeout(1500)
+            await pruefe(f'Kurs {k}')
+            wochen = await A.evaluate("[...document.querySelectorAll('[data-go^=\"woche-\"]')].map(b=>b.dataset.go)")
+            for w in sorted(set(wochen)):
+                await A.evaluate(f"location.hash='#{w}'"); await A.wait_for_timeout(1000)
+                await pruefe(f'Kurs {k}, {w}')
         B = await geraet()  # frisches Gerät
         await B.goto(url + '#kurse'); await B.wait_for_timeout(4000)
         await b.close()

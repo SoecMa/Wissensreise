@@ -695,7 +695,7 @@ function vWeek(n){
   w.lessons.forEach((l,i)=>{const d=S.done[l.id],u=unseen(l),nw=l.neu&&!d;h+=`<button class="ls${d&&!u?' done':''}${u||nw?' upd':''}" data-go="${l.id}"><span class="ck">${u?'★':d?'✓':i+1}</span><span class="tt">${esc(l.title)}</span><span class="mn">${u?'neu ergänzt':nw?'Neu · '+l.min+' min':l.min+' min'}</span></button>`});
   const q=S.quiz[qkey(c.id,n)];
   const qok=quizOk(c.id,n);
-  h+=qok?`<button class="ls done" data-go="quiz-${n}" style="margin-top:14px"><span class="ck">✓</span>`:`<button class="ls" data-go="quiz-${n}" style="margin-top:14px;border-color:rgba(243,201,107,.35)"><span class="ck" style="border-color:var(--sun);color:var(--sun)">?</span><span class="tt">Wochenquiz</span><span class="mn">${q?'Bestwert '+q.best+' %':'10 Fragen'}</span></button>`;
+  h+=qok?`<button class="ls done" data-go="quiz-${n}" style="margin-top:14px"><span class="ck">✓</span><span class="tt">Wochenquiz</span><span class="mn">Bestwert ${q.best} %</span></button>`:`<button class="ls" data-go="quiz-${n}" style="margin-top:14px;border-color:rgba(243,201,107,.35)"><span class="ck" style="border-color:var(--sun);color:var(--sun)">?</span><span class="tt">Wochenquiz</span><span class="mn">${q?'Bestwert '+q.best+' %':'10 Fragen'}</span></button>`;
   if(w.merkzettel){h+=`<h2>Merkzettel</h2><div class="card"><table class="t">${w.merkzettel.map(r=>`<tr><td>${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('')}</table><p class="note">Die wichtigsten Zahlen dieser Woche zum schnellen Nachschlagen.</p></div>`}
   h+=`</div>`;A.innerHTML=h;
 }
