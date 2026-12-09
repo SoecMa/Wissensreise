@@ -1,0 +1,4 @@
+/* Eigene Anpassungen dieser App (werden nach dem Kern geladen und bei Kern-Updates nie überschrieben).
+   Beispiel: Kartenfläche auf kleinen Handys höher machen
+   .fc{min-height:420px}
+*/

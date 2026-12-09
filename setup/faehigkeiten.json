@@ -1,0 +1,6 @@
+{
+  "db": { "rules": [ { "path": "", "read": "interact", "write": "owner" } ] },
+  "downloads": true,
+  "user": {},
+  "mcp": { "servers": [ { "server": "Claude Code Remote", "tools": ["fire_trigger", "list_triggers"] } ] }
+}
