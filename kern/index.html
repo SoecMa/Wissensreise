@@ -200,6 +200,8 @@ body.hand-links .hand-key{order:-1}body.hand-links .hand-grid{grid-template-colu
 body.schrift-gross #app{zoom:1.1}
 .nw{white-space:nowrap}
 .mc{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;vertical-align:.08em;margin:0 .05em}.mc i{display:block;background:currentColor;flex:none}.mc i.d{width:.34em;height:.34em;border-radius:50%}.mc i.l{width:1.05em;height:.22em;border-radius:.11em}
+.rprog{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin:0 0 14px;overflow:hidden}.rprog i{display:block;height:100%;background:var(--sun);border-radius:2px;transition:width .35s ease}
+.rend{text-align:center;padding:26px 6px 6px}.rend h2{margin:14px 0 4px}.rring{display:block;margin:0 auto}
 </style>
 <link rel="stylesheet" href="content/eigene.css">
 </head>
@@ -391,6 +393,9 @@ let jump=null;
 let cardFilter='alle';
 function allCards(k){return allLessons(k&&k!=='alle'?k:null).flatMap(({w,l})=>cardsOf(l).map(c=>Object.assign(c,{w})))}
 function dueCards(k){const t=today();return allCards(k).filter(c=>S.cards[c.id]&&S.cards[c.id].due<=t)}
+/* Wiederholen in Runden zu je 20 Karten: zuerst die am längsten überfälligen, bei Gleichstand die niedrigere Stufe */
+const RUNDE=20;
+function rundeKarten(k){const L=dueCards(k).slice().sort((a,b)=>{const x=S.cards[a.id],y=S.cards[b.id];return(x.due-y.due)||(x.b-y.b)});return L.slice(0,RUNDE)}
 function badge(){const n=dueCards().length,b=$('#due');if(!b)return;b.hidden=!n;b.textContent=n}
 /* Lexikon: was ist neu? Eintrag bzw. Abschnitt gilt als neu, solange er freigeschaltet, aber noch nicht gesehen ist */
 const lexOpen=p=>!p.lektion||S.done[p.lektion],lexKey=(c,p)=>c.id+'|'+p.name,secKey=(c,p,x)=>lexKey(c,p)+'#'+x.titel;
@@ -783,12 +788,12 @@ function vCards(){
     const COL=STC,mx=Math.max(...boxes,1);
     h+=`<div class="card" style="margin-top:14px"><div class="small mute" style="margin-bottom:8px">Lernstufen · tippe auf eine Säule</div><div style="display:flex;gap:4px;align-items:flex-end;height:96px">${boxes.map((b,i)=>`<button class="stg" data-s="${i}" style="flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span class="small" style="font-weight:600;${b?'':'opacity:.4'}">${b}</span><span style="display:block;width:100%;height:${b?Math.max(8,b/mx*56):3}px;background:${COL[i]};border-radius:4px;${b?'':'opacity:.3'}"></span><span class="note" style="margin-top:4px">${i===0?'neu':i}</span></button>`).join('')}</div>
       <details style="margin-top:10px"><summary class="small" style="color:var(--blue);cursor:pointer">Wie funktionieren die Stufen?</summary><p class="small mute" style="margin:8px 0 4px">Eine neue Karte kommt bei „Gewusst“ gleich auf Stufe 2, bei „Nochmal“ auf Stufe 1. Danach schiebt „Gewusst“ sie eine Stufe weiter und „Nochmal“ eine Stufe zurück (nie tiefer als Stufe 1). Je höher die Stufe, desto seltener kommt sie dran:</p><table class="t" style="font-size:14px">${GAP.map((g,i)=>`<tr><td>${i===0?'neu':'Stufe '+i}</td><td class="r">${i===0?'sofort':g===1?'nach 1 Tag':'nach '+g+' Tagen'}</td></tr>`).join('')}</table></details></div>`;
-    h+=due.length?`<button class="btn pri full" id="startRev" style="margin-top:16px">${due.length} ${due.length===1?'Karte':'Karten'} wiederholen</button>`:`<div class="card" style="margin-top:16px;text-align:center"><p style="margin:4px 0">Für heute ist alles wiederholt. Morgen geht’s weiter.</p></div>`;
+    h+=due.length?(due.length>RUNDE?`<button class="btn pri full" id="startRev" style="margin-top:16px">${RUNDE} Karten wiederholen</button><p class="note" style="text-align:center;margin:8px 0 0">von ${due.length} fälligen · in Runden zu ${RUNDE}, etwa ${Math.max(2,Math.round(RUNDE*12/60))} Minuten pro Runde</p>`:`<button class="btn pri full" id="startRev" style="margin-top:16px">${due.length} ${due.length===1?'Karte':'Karten'} wiederholen</button>`):`<div class="card" style="margin-top:16px;text-align:center"><p style="margin:4px 0">Für heute ist alles wiederholt. Morgen geht’s weiter.</p></div>`;
     h+=`<button class="btn full" id="browse" style="margin-top:10px">Übersicht aller Karten</button>`;
   }
   h+=`</div>`;A.innerHTML=h;
   $$('.cf').forEach(b=>b.onclick=()=>{cardFilter=b.dataset.f;vCards()});
-  if($('#startRev'))$('#startRev').onclick=()=>review(due,false);
+  if($('#startRev'))$('#startRev').onclick=()=>review(rundeKarten(cardFilter),false);
   if($('#browse'))$('#browse').onclick=()=>{listStage='alle';go('karten-liste')};
   $$('.stg').forEach(b=>b.onclick=()=>{listStage=+b.dataset.s;go('karten-liste')});
 }
@@ -809,9 +814,21 @@ function review(list,browse,resume){
   const st=resume||{q:list.slice(),right:0,total:list.length,browse};session=st;
   const draw=flipped=>{
     const q=st.q,browse=st.browse;
-    if(!q.length){session=null;A.innerHTML=top(browse?'Durchblättern':'Wiederholen','karten')+`<div class="wrap"><div class="empty"><svg viewBox="-60 -60 120 120">${planet('erde',30)}</svg><h2 style="color:var(--ink)">Fertig!</h2><p>${browse?`${st.total} Karten angeschaut.`:`${st.right} von ${st.total} auf Anhieb gewusst.`}</p><button class="btn pri" data-go="karten">Zurück</button></div></div>`;badge();return}
+    if(!q.length){session=null;
+      if(browse){A.innerHTML=top('Durchblättern','karten')+`<div class="wrap"><div class="empty"><svg viewBox="-60 -60 120 120">${planet('erde',30)}</svg><h2 style="color:var(--ink)">Fertig!</h2><p>${st.total} Karten angeschaut.</p><button class="btn pri" data-go="karten">Zurück</button></div></div>`;badge();return}
+      const rest=dueCards(cardFilter).length,pc=st.total?st.right/st.total:0,R=46,U=2*Math.PI*R,lob=pc>=.9?'Stark!':pc>=.7?'Gut gemacht!':pc>=.5?'Runde geschafft!':'Runde geschafft – dranbleiben!';
+      A.innerHTML=top('Wiederholen','karten')+`<div class="wrap"><div class="rend">
+        <svg class="rring" viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle id="rr" cx="60" cy="60" r="${R}" fill="none" stroke="var(--mint,#8fd9b6)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${U.toFixed(1)}" stroke-dashoffset="${U.toFixed(1)}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)"/><text x="60" y="58" text-anchor="middle" font-size="26" font-weight="600" fill="currentColor">${st.right}/${st.total}</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">auf Anhieb</text></svg>
+        <h2>${lob}</h2><p class="mute" style="margin:0 0 18px">${st.right} von ${st.total} Karten auf Anhieb gewusst.</p>
+        ${rest?`<div class="card" style="text-align:left;margin-bottom:16px"><b>Noch ${rest} ${rest===1?'Karte':'Karten'} fällig.</b><p class="small mute" style="margin:4px 0 0">Lieber jetzt eine kurze Pause und später die nächste Runde – konzentriert merkt man sich mehr.</p></div>
+          <div class="hand-row" style="display:flex;gap:10px"><button class="btn pri" id="rnext" style="flex:1">Nächste ${Math.min(RUNDE,rest)}</button><button class="btn" data-go="karten" style="flex:1">Pause</button></div>`
+          :`<div class="card" style="margin-bottom:16px"><b>Für heute ist alles wiederholt.</b><p class="small mute" style="margin:4px 0 0">Morgen geht’s weiter.</p></div><button class="btn pri full" data-go="karten">Zurück</button>`}
+      </div></div>`;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$('#rr');if(r)r.style.strokeDashoffset=(U*(1-pc)).toFixed(1)}));
+      if($('#rnext'))$('#rnext').onclick=()=>review(rundeKarten(cardFilter),false);
+      badge();return}
     const c=q[0];
-    A.innerHTML=top(browse?'Durchblättern':'Wiederholen','karten',`<span class="pr">${q.length} übrig</span>`)+`<div class="wrap"><div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${multi()?esc((kursById(c.w.kurs)||{}).title||'')+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}</div><div class="x">${c.q}</div><div class="hint">Tippen zum Umdrehen</div></div><div class="face backf"><button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button><div class="k">Antwort</div><div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:`<div class="rate"><button class="btn no" id="no">Nochmal</button><button class="btn ok" id="ok">Gewusst</button></div>`}</div></div>`;
+    A.innerHTML=top(browse?'Durchblättern':'Wiederholen','karten',`<span class="pr">${q.length} übrig</span>`)+`<div class="wrap">${browse?'':`<div class="rprog"><i style="width:${(st.total?(st.total-new Set(q.map(x=>x.id)).size)/st.total*100:0).toFixed(1)}%"></i></div>`}<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${multi()?esc((kursById(c.w.kurs)||{}).title||'')+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}</div><div class="x">${c.q}</div><div class="hint">Tippen zum Umdrehen</div></div><div class="face backf"><button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button><div class="k">Antwort</div><div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:`<div class="rate"><button class="btn no" id="no">Nochmal</button><button class="btn ok" id="ok">Gewusst</button></div>`}</div></div>`;
     
     /* Karte so hoch machen, wie die längere Seite braucht – oben bleibt Platz für die Kopfzeile, unten für „Nachlesen“ bzw. den Hinweis; lange Texte etwas kleiner */
     $$('#fc .x').forEach(x=>{if(x.textContent.length>150)x.style.fontSize='18px'});
