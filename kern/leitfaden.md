@@ -308,7 +308,7 @@ Bricht ein Lauf in einem Paket vor Schritt 3 ab, bleibt dieses Paket unveröffen
 Der Kern besteht aus `index.html`, `content/kern/leitfaden.md` und `content/kern/version.json`. Alles andere (Kurse, `content/regeln/`, `meine-regeln.md`, `eigene.css`, `konfig.js`, Datenbank) gehört der Person und wird bei Updates **nie** angefasst. Steht in `content/konfig.js` kein `kernQuelle`, gibt es keine Kern-Updates (das ist die Ursprungs-App, in der der Kern entwickelt wird).
 
 Ablauf in jedem Lauf, **vor Paket A**:
-1. `version.json` aus `kernQuelle` (stabiler Zweig) lesen und mit `content/kern/version.json` vergleichen. Gleich → nichts tun.
+1. `version.json` aus `kernQuelle` (Zweig `main`, nur freigegebene Versionen) lesen und mit `content/kern/version.json` vergleichen. Gleich → nichts tun.
 2. **Eigene Änderungen am Kern erkennen:** `content/kern/installiert.json` enthält die sha256 der Kern-Dateien, wie `list_files` sie nach der letzten Installation gemeldet hat. Weicht eine ab, nicht überschreiben – in der Zusammenfassung melden und fragen.
 3. Sicherung `sicherung/lauf-vor-update-<version>` anlegen (wie unter „Fortschritt“).
 4. Neue Kern-Dateien lokal einsetzen und **vor dem Veröffentlichen** den Selbsttest laufen lassen (`werkzeuge/selbsttest.py` aus `kernQuelle`): lokal, mit nachgebauter Datenbank, die eine **Kopie** des echten Fortschritts und der Fragen enthält – nie gegen die echte Datenbank. Prüft: lädt ohne Fehler; Anzahl erledigter Lektionen, Karten und Fragen unverändert; jede Kursseite, Karten und Lexikon öffnen; frisches Gerät überschreibt nichts.
@@ -320,5 +320,5 @@ Ablauf in jedem Lauf, **vor Paket A**:
 - Lektions-, Karten-, Wochen- und Kurs-IDs und bestehende Feldnamen nie ändern.
 - Neue Felder im Zustand ohne `S.v` zu erhöhen. Nur wenn ein bestehendes Feld anders gespeichert werden muss: `KV` um 1 erhöhen und `MIGR[alt]` ergänzen (nie ändern oder löschen). Die App sichert vorher automatisch (`sicherung/app-vor-format-v<N>`), und ältere App-Stände schreiben dann nichts mehr.
 - `KERN_VERSION` in index.html und `version.json` gemeinsam hochzählen, `aenderungen` ergänzen.
-- Vor der Freigabe in den stabilen Zweig testen: frisches Gerät, zwei Geräte gleichzeitig, Sicherung einspielen, Umstellung von der vorigen Version.
+- Vor der Freigabe nach `main` testen: frisches Gerät, zwei Geräte gleichzeitig, Sicherung einspielen, Umstellung von der vorigen Version.
 

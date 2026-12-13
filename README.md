@@ -25,7 +25,7 @@ In deinem Artefakt gehören dir: alle Kurse, `content/regeln/`, `content/meine-r
 Sicherungen: In der App unter „Sicherung …“ herunterladen und einspielen. Zusätzlich sichert die App täglich automatisch, und jeder nächtliche Lauf sichert vor seiner ersten Änderung.
 
 ## Zweige
-- `stabil` – freigegebene Versionen; daraus holen sich alle App-Kopien ihre Updates.
-- `main` – Arbeitsstand.
+- `main` – nur freigegebene Versionen (mit Tag `v1.0.0`, `v1.1.0` …); daraus holen sich alle App-Kopien ihre Updates.
+- `entwicklung` – Arbeitsstand zum Testen. Kommt erst nach `main`, wenn es freigegeben wird.
 
 Neue Kern-Versionen freigeben: siehe `VEROEFFENTLICHEN.md`.

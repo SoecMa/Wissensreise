@@ -5,13 +5,13 @@ description: Richtet die Lern-App „Wissensreise“ als eigenes Claude-Artefakt
 
 # Wissensreise einrichten
 
-Die Wissensreise ist eine mobile Lern-App als Claude-Artefakt. Kurse entstehen aus den Fragen des Nutzers; eine nächtliche geplante Aufgabe baut Woche für Woche weiter, prüft Fakten und Optik. Der Kern (App, Regeln, Vorlagen) kommt aus dem Repository **https://github.com/SoecMa/Wissensreise**, Zweig **`stabil`**. Alles Persönliche (Kurse, Fortschritt, Fragen, eigene Regeln) bleibt im eigenen Artefakt und wird von Kern-Updates nie angefasst.
+Die Wissensreise ist eine mobile Lern-App als Claude-Artefakt. Kurse entstehen aus den Fragen des Nutzers; eine nächtliche geplante Aufgabe baut Woche für Woche weiter, prüft Fakten und Optik. Der Kern (App, Regeln, Vorlagen) kommt aus dem Repository **https://github.com/SoecMa/Wissensreise**, Zweig **`main`**. Alles Persönliche (Kurse, Fortschritt, Fragen, eigene Regeln) bleibt im eigenen Artefakt und wird von Kern-Updates nie angefasst.
 
 Sprache mit dem Nutzer: Deutsch, kurz und freundlich.
 
 ## Voraussetzungen prüfen
 - Werkzeuge für Artefakte (`publish_files`, `declare_capabilities`, `list_files`) und für geplante Aufgaben (`create_trigger`) müssen verfügbar sein (ggf. per ToolSearch laden). Fehlt eins, dem Nutzer sagen, was fehlt, und abbrechen.
-- Repository holen: `git clone --depth 1 -b stabil https://github.com/SoecMa/Wissensreise /tmp/wissensreise`. Klappt das nicht, die Dateien über `raw.githubusercontent.com/SoecMa/Wissensreise/stabil/<pfad>` laden.
+- Repository holen: `git clone --depth 1 -b main https://github.com/SoecMa/Wissensreise /tmp/wissensreise`. Klappt das nicht, die Dateien über `raw.githubusercontent.com/SoecMa/Wissensreise/main/<pfad>` laden.
 
 ## 1. Kurz nachfragen (eine Frage-Runde)
 - Wie soll die App heißen? (Standard „Wissensreise“)
