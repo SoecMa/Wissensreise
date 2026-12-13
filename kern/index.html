@@ -120,20 +120,21 @@ input[type=number]{font-size:16px;background:var(--panel);color:var(--ink);borde
 .exp b{color:var(--ink)}
 /* Flashcards */
 .fc{perspective:1200px;margin:16px 0}
-.fc .in{position:relative;min-height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+/* Beide Seiten liegen in derselben Rasterzelle: die Karte wächst automatisch mit der längeren Seite, nichts liegt absolut über dem Text */
+.fc .in{position:relative;display:grid;min-height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
 .fc.flip .in{transform:rotateY(180deg)}
-.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:40px 22px 56px;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--line)}
+.fc .face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:14px 22px 12px;display:flex;flex-direction:column;text-align:center;border:1px solid var(--line)}
 .fc .front{background:var(--panel)}
 .fc .backf{background:#2f3a4a;transform:rotateY(180deg)}
-.fc .face .k{font-size:13px;color:var(--mute);position:absolute;top:14px;left:0;right:0}
-.fc .face .x{font-size:21px;font-weight:500;line-height:1.35}
+.fc .face .k{font-size:13px;color:var(--mute);padding:0 34px;line-height:1.4}
+.fc .face .x{font-size:21px;font-weight:500;line-height:1.35;margin:auto 0;padding:18px 0;overflow-wrap:break-word}
 .cmore{position:absolute;top:8px;right:8px;z-index:3;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;padding:6px 10px;border-radius:10px}.cmore:active{background:rgba(255,255,255,.08)}
 .csheet{position:fixed;inset:0;background:rgba(10,12,18,.6);display:flex;align-items:center;justify-content:center;z-index:60;padding:24px}.csheet .card{width:100%;max-width:380px}
-.look{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);border:0;background:none;color:var(--blue);font-size:14px;padding:8px 12px;white-space:nowrap}
+.look{align-self:center;border:0;background:none;color:var(--blue);font-size:14px;padding:8px 12px;margin-top:2px;white-space:nowrap}
 .hl{animation:hl 2.6s ease}@keyframes hl{0%,40%{box-shadow:0 0 0 3px rgba(243,201,107,.7);background-color:rgba(243,201,107,.12)}100%{box-shadow:0 0 0 0 transparent}}
 .les>p.hl,.les>ul.hl,.les>h2.hl{border-radius:8px;padding:4px 8px;margin-inline:-8px}
 .backchip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:25;border:0;border-radius:22px;background:var(--sun);color:#1c2029;font-weight:500;padding:11px 20px;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap}
-.fc .face .hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--dim)}
+.fc .face .hint{font-size:13px;color:var(--dim);padding:8px 0 4px}
 .rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rate .no{background:rgba(236,143,143,.2)}
 .rate .ok{background:rgba(143,211,168,.25)}
@@ -145,7 +146,8 @@ input[type=number]{font-size:16px;background:var(--panel);color:var(--ink);borde
 .lex .nm{font-weight:500}
 .lex .sb{font-size:13px;color:var(--mute)}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.6);display:flex;align-items:flex-end;justify-content:center}
-.sheet .pn{background:var(--bg2);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 18px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line);animation:up .3s ease}
+.sheet .pn{position:relative;background:var(--bg2);width:100%;max-width:720px;height:100%;max-height:100%;overflow:auto;border-radius:0;padding:calc(14px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));animation:up .3s ease}
+html.sheet-auf,html.sheet-auf body{overflow:hidden}.sheet,.sheet .pn{overscroll-behavior:contain}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .rundot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:2px;animation:rdp 1.2s ease-in-out infinite}@keyframes rdp{50%{opacity:.25;transform:scale(.7)}}
 .sheet .pn{overflow-x:hidden}.sheet table.t td.r{white-space:normal;text-align:right}.sheet .pn svg{max-width:100%}
@@ -190,6 +192,10 @@ mark.asked{background:none;color:inherit;text-decoration:underline dotted var(--
 .ffilt button.on{background:var(--sun);color:#1c2029}.ffilt button.on span{color:#1c2029}.ffilt button.zero{opacity:.45}
 .fqa{display:flex;gap:4px;justify-content:flex-end;margin:6px -8px -6px 0}.lnk{border:0;background:none;color:var(--blue);font-size:14px;padding:8px 10px;min-height:36px}.lnk.danger{color:var(--bad);font-weight:600}
 .fq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+/* Rückgängig beim Wiederholen: dezente Pille im Stil der Filter-Chips, Symbol per SVG exakt mittig */
+.undo{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--mute);font-size:13px;font-weight:500;line-height:1;white-space:nowrap;transition:background-color .15s,color .15s}
+.undo svg{display:block;flex:none}
+.undo:active{background:var(--panel2);color:var(--ink)}@media(hover:hover){.undo:hover{background:var(--panel2);color:var(--ink)}}
 .fq .qt{color:var(--sun);font-size:15px}
 .st{display:inline-block;font-size:12px;border-radius:20px;padding:2px 10px;margin-right:6px;font-weight:500}
 .st-offen{background:var(--panel2);color:var(--mute)}.st-eingeplant{background:rgba(143,183,230,.2);color:var(--blue)}.st-ergaenzt{background:rgba(143,211,168,.2);color:var(--ok)}
@@ -200,8 +206,12 @@ body.hand-links .hand-key{order:-1}body.hand-links .hand-grid{grid-template-colu
 body.schrift-gross #app{zoom:1.1}
 .nw{white-space:nowrap}
 .mc{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;vertical-align:.08em;margin:0 .05em}.mc i{display:block;background:currentColor;flex:none}.mc i.d{width:.34em;height:.34em;border-radius:50%}.mc i.l{width:1.05em;height:.22em;border-radius:.11em}
-.rprog{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin:0 0 14px;overflow:hidden}.rprog i{display:block;height:100%;background:var(--sun);border-radius:2px;transition:width .35s ease}
+/* Fortschritt beim Wiederholen: ein Segment je Karte – leer = offen, gelb = gewusst, rot = noch falsch */
+.rprog{display:flex;gap:3px;margin:14px 0 16px}.rprog i{flex:1;height:5px;border-radius:2.5px;background:rgba(255,255,255,.08);transition:background-color .35s ease}.rprog i.ok{background:var(--sun)}.rprog i.no{background:var(--bad)}
 .rend{text-align:center;padding:26px 6px 6px}.rend h2{margin:14px 0 4px}.rring{display:block;margin:0 auto}
+.sheet tr.lz{cursor:pointer;transition:background .25s}.sheet tr.lz:active{background:rgba(243,201,107,.14)}
+.sheet .lzs{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s}.sheet .lzs::after{content:'';display:inline-block;width:.58em;height:.58em;margin:0 .12em 0 0;vertical-align:.24em;background:var(--sun);opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat}.sheet .lzs.on,.sheet tr.lz.on{background:rgba(243,201,107,.22)}
+.lexhint{font-size:13px;color:var(--mute);background:rgba(143,183,230,.1);border-radius:12px;padding:8px 12px;margin:12px 0 0}
 </style>
 <link rel="stylesheet" href="content/eigene.css">
 </head>
@@ -389,7 +399,7 @@ const inDays=d=>d<=0?'heute':d===1?'morgen':`in ${d} Tagen`;
 function unseen(l){if(!S.done[l.id])return 0;S.seen=S.seen||{};return l.blocks.filter(b=>b.neu&&!S.seen[b.neu]).length}
 function syncCards(){let ch=0;const t=today();allLessons().forEach(({l})=>{if(S.done[l.id]&&!unseen(l))cardsOf(l).forEach(c=>{if(!S.cards[c.id]){S.cards[c.id]={b:0,due:t};ch++}})});if(ch)save();return ch}
 function cardsOf(l){return(l.cards||[]).map((c,i)=>({id:l.id+'-k'+(i+1),q:c.q,a:c.a,at:c.at,lesson:l})).filter(c=>!(S.cards[c.id]&&S.cards[c.id].x))}
-let jump=null;
+let jump=null,lexBack=null,lexNoScroll=false;
 let cardFilter='alle';
 function allCards(k){return allLessons(k&&k!=='alle'?k:null).flatMap(({w,l})=>cardsOf(l).map(c=>Object.assign(c,{w})))}
 function dueCards(k){const t=today();return allCards(k).filter(c=>S.cards[c.id]&&S.cards[c.id].due<=t)}
@@ -436,6 +446,7 @@ function render(){
   else if(h==='fragen')vFragen();
   else if(h==='karten-liste')vCardList();
   else if(h==='karten-weiter'){if(session)review(null,null,session);else vCards()}
+  else if(h==='lexikon-weiter'){const r=lexBack;lexBack=null;lexNoScroll=true;vLex();if(r){window.scrollTo(0,r.bg||0);const c=kursById(r.cid),p=c&&(c.lexikon||[]).find(x=>x.name===r.name);if(p)sheet(p,c,r.top)}}
   else if(h==='lexikon')vLex();
   else if(m=h.match(/^woche-(\d+)$/))vWeek(+m[1]);
   else if(m=h.match(/^quiz-(\d+)$/))vQuiz(+m[1]);
@@ -740,10 +751,12 @@ function vLesson(id){
   underline(id);markSetup(w,l);
   $('#ownqs').onclick=async()=>{const v=$('#ownq').value.trim();if(!v)return;await addFrage({kurs:w.kurs,lesson:id,week:w.n,lessonTitle:l.title,text:'',frage:v,ctx:''});$('#ownq').value='';toast('Frage gespeichert')};
   const nb=$$('.newblk.unseen');if(nb.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;io.unobserve(el);el.classList.add('glow');setTimeout(()=>{S.seen=S.seen||{};S.seen[el.dataset.neu]=Date.now();save();const n=syncCards();if(n)toast(n===1?'1 neue Karteikarte':n+' neue Karteikarten')},2500)}}),{threshold:.35});nb.forEach(el=>io.observe(el));stops.push(()=>io.disconnect())}
-  if(jump){const j=jump;jump=null;const t=(j.at||'').toLowerCase();
-    const el=j.neu?$(`[data-neu="${CSS.escape(j.neu)}"]`):t&&$$('.les>p,.les>h2,.les>ul,.les>table,.les .box').find(e=>e.textContent.toLowerCase().includes(t));
+  if(jump){const j=jump;jump=null;const norm=x=>String(x||'').replace(/[\u00A0\s]+/g,' ').toLowerCase(),t=norm(j.at);
+    let el=j.neu?$(`[data-neu="${CSS.escape(j.neu)}"]`):t&&($$('.les>p,.les>ul,.les>table,.les .box').find(e=>norm(e.textContent).includes(t))||$$('.les>h2').find(e=>norm(e.textContent).includes(t)));
+    /* Trifft der Text nur eine Zwischenüberschrift, zum ersten Absatz darunter springen (die Überschrift bleibt sichtbar) */
+    if(el&&el.tagName==='H2'&&el.nextElementSibling)el=el.nextElementSibling;
     scrollToEl(el,true);
-    const b=document.createElement('button');b.className='backchip';b.textContent=j.back==='fragen'?'‹ Zurück zu meinen Fragen':'‹ Zurück zu den Karten';b.onclick=()=>go(j.back);A.appendChild(b)}
+    const b=document.createElement('button');b.className='backchip';b.textContent=j.back==='fragen'?'‹ Zurück zu meinen Fragen':j.back==='lexikon-weiter'?'‹ Zurück zum Lexikon':'‹ Zurück zu den Karten';b.onclick=()=>go(j.back);A.appendChild(b)}
   $('#fin').onclick=()=>{
     const first=!S.done[id];S.done[id]=Date.now();const t=today();
     cs.forEach(c=>{if(!S.cards[c.id])S.cards[c.id]={b:0,due:t}});save();
@@ -811,13 +824,16 @@ function vCardList(){
   if($('#flip'))$('#flip').onclick=()=>review(sel,true);
 }
 function review(list,browse,resume){
-  const st=resume||{q:list.slice(),right:0,total:list.length,browse};session=st;
+  const st=resume||{q:list.slice(),right:0,total:list.length,browse,ids:list.map(c=>c.id),res:{}};if(!st.ids){st.ids=st.q.map(c=>c.id);st.res={}}if(!st.hist)st.hist=[];session=st;
+  /* Rückgängig: vor jeder Bewertung wird der Stand gemerkt (Karte, Warteschlange, Zähler) */
+  const snap=c=>st.hist.push({id:c.id,card:clone(S.cards[c.id]),q:st.q.slice(),right:st.right,res:Object.assign({},st.res),missed:!!c.missed});
+  const undo=()=>{const h=st.hist.pop();if(!h)return;S.cards[h.id]=Object.assign(h.card,{t:Date.now()});st.q.length=0;st.q.push(...h.q);st.right=h.right;st.res=h.res;const c0=st.q.find(x=>x.id===h.id);if(c0)c0.missed=h.missed;session=st;save();toast('Letzte Bewertung zurückgenommen');draw(true)};
   const draw=flipped=>{
     const q=st.q,browse=st.browse;
     if(!q.length){session=null;
       if(browse){A.innerHTML=top('Durchblättern','karten')+`<div class="wrap"><div class="empty"><svg viewBox="-60 -60 120 120">${planet('erde',30)}</svg><h2 style="color:var(--ink)">Fertig!</h2><p>${st.total} Karten angeschaut.</p><button class="btn pri" data-go="karten">Zurück</button></div></div>`;badge();return}
       const rest=dueCards(cardFilter).length,pc=st.total?st.right/st.total:0,R=46,U=2*Math.PI*R,lob=pc>=.9?'Stark!':pc>=.7?'Gut gemacht!':pc>=.5?'Runde geschafft!':'Runde geschafft – dranbleiben!';
-      A.innerHTML=top('Wiederholen','karten')+`<div class="wrap"><div class="rend">
+      A.innerHTML=top('Wiederholen','karten',st.hist.length?`<button class="undo" id="undo" aria-label="Letzte Bewertung rückgängig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Rückgängig</button>`:'')+`<div class="wrap"><div class="rend">
         <svg class="rring" viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="10"/><circle id="rr" cx="60" cy="60" r="${R}" fill="none" stroke="var(--mint,#8fd9b6)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${U.toFixed(1)}" stroke-dashoffset="${U.toFixed(1)}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)"/><text x="60" y="58" text-anchor="middle" font-size="26" font-weight="600" fill="currentColor">${st.right}/${st.total}</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">auf Anhieb</text></svg>
         <h2>${lob}</h2><p class="mute" style="margin:0 0 18px">${st.right} von ${st.total} Karten auf Anhieb gewusst.</p>
         ${rest?`<div class="card" style="text-align:left;margin-bottom:16px"><b>Noch ${rest} ${rest===1?'Karte':'Karten'} fällig.</b><p class="small mute" style="margin:4px 0 0">Lieber jetzt eine kurze Pause und später die nächste Runde – konzentriert merkt man sich mehr.</p></div>
@@ -826,13 +842,14 @@ function review(list,browse,resume){
       </div></div>`;
       requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$('#rr');if(r)r.style.strokeDashoffset=(U*(1-pc)).toFixed(1)}));
       if($('#rnext'))$('#rnext').onclick=()=>review(rundeKarten(cardFilter),false);
+      if($('#undo'))$('#undo').onclick=undo;
       badge();return}
     const c=q[0];
-    A.innerHTML=top(browse?'Durchblättern':'Wiederholen','karten',`<span class="pr">${q.length} übrig</span>`)+`<div class="wrap">${browse?'':`<div class="rprog"><i style="width:${(st.total?(st.total-new Set(q.map(x=>x.id)).size)/st.total*100:0).toFixed(1)}%"></i></div>`}<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${multi()?esc((kursById(c.w.kurs)||{}).title||'')+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}</div><div class="x">${c.q}</div><div class="hint">Tippen zum Umdrehen</div></div><div class="face backf"><button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button><div class="k">Antwort</div><div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:`<div class="rate"><button class="btn no" id="no">Nochmal</button><button class="btn ok" id="ok">Gewusst</button></div>`}</div></div>`;
+    A.innerHTML=top(browse?'Durchblättern':'Wiederholen','karten',`${!browse&&st.hist.length?'<button class="undo" id="undo" aria-label="Letzte Bewertung rückgängig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Rückgängig</button>':''}<span class="pr">${q.length} übrig</span>`)+`<div class="wrap">${browse?'':`<div class="rprog" aria-label="Fortschritt dieser Runde">${st.ids.map(id=>`<i class="${st.res[id]||''}"></i>`).join('')}</div>`}<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${multi()?esc((kursById(c.w.kurs)||{}).title||'')+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}</div><div class="x">${c.q}</div><div class="hint">Tippen zum Umdrehen</div></div><div class="face backf"><button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button><div class="k">Antwort</div><div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:`<div class="rate"><button class="btn no" id="no">Nochmal</button><button class="btn ok" id="ok">Gewusst</button></div>`}</div></div>`;
     
-    /* Karte so hoch machen, wie die längere Seite braucht – oben bleibt Platz für die Kopfzeile, unten für „Nachlesen“ bzw. den Hinweis; lange Texte etwas kleiner */
+    /* Höhe regelt das CSS-Raster (längere Seite gewinnt); lange Texte etwas kleiner */
     $$('#fc .x').forEach(x=>{if(x.textContent.length>150)x.style.fontSize='18px'});
-    {const inn=$('#fc .in');inn.style.minHeight=Math.max(280,...$$('#fc .face').map(f=>f.scrollHeight))+'px'}
+    if($('#undo'))$('#undo').onclick=undo;
     const fc=$('#fc');fc.onclick=()=>{fc.classList.toggle('flip');$('#rt').style.visibility='visible'};
     $('#look').onclick=e=>{e.stopPropagation();jump={at:c.at,back:'karten-weiter'};go(c.lesson.id)};
     $('#cmore').onclick=e=>{e.stopPropagation();const sh=document.createElement('div');sh.className='csheet';
@@ -840,11 +857,11 @@ function review(list,browse,resume){
       document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=ev=>{if(ev.target===sh)close()};$('#ccan',sh).onclick=close;
       const act=async swap=>{const why=$('#cwhy',sh).value.trim();S.cards[c.id]=Object.assign({},S.cards[c.id],{x:swap?'tausch':'weg',t:Date.now()});save();close();
         await addFrage({typ:swap?'karte-tauschen':'karte-entfernen',kurs:c.w.kurs,lesson:c.lesson.id,week:c.w.n,lessonTitle:c.lesson.title,text:c.q.replace(/<[^>]+>/g,''),frage:why,ctx:c.a.replace(/<[^>]+>/g,'').slice(0,400),karte:c.id});
-        st.total=Math.max(0,st.total-1);q.shift();toast(swap?'Karte wird ausgetauscht':'Karte entfernt');draw()};
+        st.total=Math.max(0,st.total-1);st.ids=st.ids.filter(x=>x!==c.id);st.hist=[];q.shift();toast(swap?'Karte wird ausgetauscht':'Karte entfernt');draw()};
       $('#cswap',sh).onclick=()=>act(true);$('#cdel',sh).onclick=()=>act(false)};
     if(browse)$('#nx').onclick=()=>{q.shift();draw()};
-    else{$('#ok').onclick=()=>{const s=S.cards[c.id];s.t=Date.now();if(!c.missed){st.right++;s.b=s.b?Math.min(MAXB,s.b+1):2}const g=GAP[Math.max(1,s.b)];s.due=today()+g;save();toast(`Stufe ${s.b} · wieder ${inDays(g)}`);q.shift();draw()};
-      $('#no').onclick=()=>{const s=S.cards[c.id];s.t=Date.now();if(!s.b&&!c.missed){s.b=1;s.due=today()+GAP[1];save();toast(`Stufe 1 · wieder ${inDays(GAP[1])}`);q.shift();draw();return}if(!c.missed)s.b=Math.max(1,s.b-1);s.due=today();save();toast(`Zurück auf Stufe ${s.b} · kommt gleich nochmal`);c.missed=true;q.push(q.shift());draw()}}
+    else{$('#ok').onclick=()=>{snap(c);const s=S.cards[c.id];s.t=Date.now();st.res[c.id]='ok';if(!c.missed){st.right++;s.b=s.b?Math.min(MAXB,s.b+1):2}const g=GAP[Math.max(1,s.b)];s.due=today()+g;save();toast(`Stufe ${s.b} · wieder ${inDays(g)}`);q.shift();draw()};
+      $('#no').onclick=()=>{snap(c);const s=S.cards[c.id];s.t=Date.now();st.res[c.id]='no';if(!s.b&&!c.missed){s.b=1;s.due=today()+GAP[1];save();toast(`Stufe 1 · wieder ${inDays(GAP[1])}`);q.shift();draw();return}if(!c.missed)s.b=Math.max(1,s.b-1);s.due=today();save();toast(`Zurück auf Stufe ${s.b} · kommt gleich nochmal`);c.missed=true;q.push(q.shift());draw()}}
   };draw(!!resume);
 }
 
@@ -972,18 +989,29 @@ function vLex(){
   $$('.lex button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sheet(ALL[i],CC[i]);const pl=$('.lpill',b);if(pl)pl.remove();delete b.dataset.new;lexDot()});
   const nb=$$('.lex button[data-new]');
   /* Zum ersten neuen Eintrag scrollen (mittig). Neu bleibt ein Eintrag, bis man ihn einmal antippt – wie bei neuen Abschnitten */
-  if(nb.length){const toNew=()=>{const el=nb[0];if(!el.isConnected)return;const r=el.getBoundingClientRect(),y=r.top+window.scrollY-(window.innerHeight-r.height)/2;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+  const autoNew=!lexNoScroll;lexNoScroll=false;
+  if(nb.length&&autoNew){const toNew=()=>{const el=nb[0];if(!el.isConnected)return;const r=el.getBoundingClientRect(),y=r.top+window.scrollY-(window.innerHeight-r.height)/2;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
     setTimeout(toNew,350);setTimeout(()=>{const r=nb[0].getBoundingClientRect();if(nb[0].isConnected&&(r.top<0||r.bottom>window.innerHeight))toNew()},1100);
     const flash=b=>{b.classList.remove('hl');void b.offsetWidth;b.classList.add('hl')};
     if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);setTimeout(()=>flash(e.target),300)}}),{threshold:.6});nb.forEach(b=>io.observe(b));stops.push(()=>io.disconnect())}
     else nb.forEach(flash)}
   $$('.lf').forEach(b=>b.onclick=()=>{lexFilter=b.dataset.f;vLex()});
 }
-function sheet(p,c){const nS=c?lexNewS(c,p).map(x=>x.titel):[];
+/* Sprungziel aus dem Lexikon: Datenzeile r[2] = {l:'w2-l1', at:'Textstelle'}; Abschnitt mit absaetze:[{l, at, html}] – jeder Absatz springt zu seiner Stelle. Überschriften springen nicht. */
+const lzOk=z=>!!(z&&z.l&&lessonById(z.l));
+const lzAttr=z=>lzOk(z)?` data-zl="${esc(z.l)}" data-zat="${esc(z.at||'')}"`:'';
+const lzBody=x=>x.absaetze?`<p>${x.absaetze.map(a=>lzOk(a)?`<span class="lzs"${lzAttr(a)}>${a.html}</span>`:a.html).join(' ')}</p>`:(x.html||'');
+function sheet(p,c,startTop){const nS=c?lexNewS(c,p).map(x=>x.titel):[];
   const d=document.createElement('div');d.className='sheet';
-  d.innerHTML=`<div class="pn" role="dialog" aria-label="${esc(p.name)}"><div class="grab"></div><div class="big"><svg viewBox="${p.svg?'-60 -44 120 88':'-110 -80 220 160'}">${p.svg||planet(p.key,p.key==='saturn'?40:52)}</svg></div><h1 style="font-size:34px">${esc(p.name)}</h1><p class="mute" style="margin-top:4px">${esc(p.typ)}</p><table class="t">${p.daten.map(r=>`<tr><td class="mute">${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('')}</table><div class="box b-fact"><div class="bh"><i></i>Besonderheit</div><p>${p.besonders}</p></div>${(p.abschnitte||[]).filter(x=>!x.lektion||S.done[x.lektion]).map(x=>nS.includes(x.titel)?`<div class="lexnew" style="border-radius:12px;margin:0 -8px;padding:0 8px 2px"><h3 style="margin:20px 0 8px">${x.titel} <span class="lpill" style="position:static;vertical-align:3px;margin-left:4px">Neu</span></h3>${x.html}</div>`:`<h3 style="margin:20px 0 8px">${x.titel}</h3>${x.html}`).join('')}${(p.abschnitte||[]).some(x=>x.lektion&&!S.done[x.lektion])?`<p class="note" style="margin-top:14px">Weitere Abschnitte erscheinen, sobald du die passenden Lektionen abschließt.</p>`:''}${p.woche?`<p class="note">Ausführlich in Woche ${p.woche}.</p>`:''}<button class="btn full" id="cls">Schließen</button></div>`;
-  document.body.appendChild(d);const close=()=>{d.remove();document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
+  d.innerHTML=`<div class="pn" role="dialog" aria-label="${esc(p.name)}"><div class="big"><svg viewBox="${p.svg?'-60 -44 120 88':'-110 -80 220 160'}">${p.svg||planet(p.key,p.key==='saturn'?40:52)}</svg></div><h1 style="font-size:34px">${esc(p.name)}</h1><p class="mute" style="margin-top:4px">${esc(p.typ)}</p><table class="t">${p.daten.map(r=>`<tr${lzOk(r[2])?' class="lz"'+lzAttr(r[2]):''}><td class="mute">${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('')}</table><div class="box b-fact"><div class="bh"><i></i>Besonderheit</div><p>${p.besonders}</p></div>${(p.abschnitte||[]).filter(x=>!x.lektion||S.done[x.lektion]).map(x=>nS.includes(x.titel)?`<div class="lexnew" style="border-radius:12px;margin:0 -8px;padding:0 8px 2px"><h3 style="margin:20px 0 8px">${x.titel} <span class="lpill" style="position:static;vertical-align:3px;margin-left:4px">Neu</span></h3>${lzBody(x)}</div>`:`<h3 style="margin:20px 0 8px">${x.titel}</h3>${lzBody(x)}`).join('')}${(p.abschnitte||[]).some(x=>x.lektion&&!S.done[x.lektion])?`<p class="note" style="margin-top:14px">Weitere Abschnitte erscheinen, sobald du die passenden Lektionen abschließt.</p>`:''}${p.woche?`<p class="note">Ausführlich in Woche ${p.woche}.</p>`:''}<button class="btn full" id="cls">Schließen</button></div>`;
+  document.body.appendChild(d);document.documentElement.classList.add('sheet-auf');const close=()=>{d.remove();if(!$('.sheet'))document.documentElement.classList.remove('sheet-auf');document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
   d.onclick=e=>{if(e.target===d)close()};$('#cls',d).onclick=close;stops.push(close);
+  /* Antippen einer Zeile oder Überschrift springt zur Stelle im Kurs */
+  const zs=$$('[data-zl]',d);
+  if(zs.length&&c){let seen=false;try{seen=localStorage.getItem(KEY+'-lexhint')==='1'}catch(e){}
+    if(!seen&&$$('tr.lz',d).length){const t=$('table.t',d);if(t)t.insertAdjacentHTML('afterend','<p class="lexhint">Tipp: Tippe auf eine Zeile oder einen Satz mit ↗, um zur Stelle im Kurs zu springen.</p>');try{localStorage.setItem(KEY+'-lexhint','1')}catch(e){}}
+    let weg=false;zs.forEach(z=>z.onclick=()=>{if(weg)return;weg=true;const pn=$('.pn',d);lexBack={cid:c.id,name:p.name,top:pn?pn.scrollTop:0,bg:window.scrollY};jump={at:z.dataset.zat,back:'lexikon-weiter'};z.classList.add('on');setTimeout(()=>{close();go(z.dataset.zl)},260)})}
+  if(startTop){const pn=$('.pn',d);if(pn)requestAnimationFrame(()=>{pn.scrollTop=startTop})}
   if(c){const f=$('.lexnew',d);if(f)setTimeout(()=>{f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.classList.add('hl'),450)},350);lexSeeAll(c,p)}
 }
 
@@ -1029,4 +1057,5 @@ load((App.registry||[]).map(r=>r.file),()=>{
 </body>
 </html>
 
+</body></html>
 </body></html>

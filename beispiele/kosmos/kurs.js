@@ -26,14 +26,30 @@ const KOSMOS = {
    Mondzahlen: bestätigte Monde laut JPL-Liste, Stand Herbst 2026. */
 KOSMOS.lexikon = [
   { key: 'sonne', lektion: 'w1-l1', name: 'Sonne', kurz: 'unser Stern', typ: 'Stern (Gelber Zwerg, Spektraltyp G2V)', woche: 2,
-    daten: [['Durchmesser', '1.392.700 km (109 × Erde)'], ['Masse', '333.000 × Erde'], ['Anteil an der Masse des Sonnensystems', 'rund 99,86 %'], ['Oberflächentemperatur', 'ca. 5.500 °C'], ['Temperatur im Kern', 'ca. 15 Mio. °C'], ['Alter', 'ca. 4,6 Mrd. Jahre'], ['Licht bis zur Erde', '8 min 19 s']],
+    daten: [['Durchmesser', '1.392.700 km (109 × Erde)', { l: 'w2-l1', at: '1,39 Millionen km' }], ['Masse', '333.000 × Erde', { l: 'w2-l1', at: '333.000-mal so schwer' }], ['Anteil an der Masse des Sonnensystems', 'rund 99,86 %', { l: 'w2-l1', at: '99,8 %' }], ['Oberflächentemperatur', 'ca. 5.500 °C', { l: 'w2-l1', at: 'ca. 5.500 °C' }], ['Temperatur im Kern', 'ca. 15 Mio. °C', { l: 'w2-l1', at: 'ca. 15 Mio. °C' }], ['Alter', 'ca. 4,6 Mrd. Jahre', { l: 'w2-l3', at: '4,6 Milliarden Jahren' }], ['Licht bis zur Erde', '8 min 19 s', { l: 'w2-l1', at: '8 Minuten und 19 Sekunden' }]],
     besonders: 'In die Sonne würden rund 1,3 Millionen Erden passen. Jede Sekunde verwandelt sie etwa 4 Millionen Tonnen Masse in Energie.',
     abschnitte: [
-      { titel: 'Aufbau', lektion: 'w2-l2', html: '<p>Von innen nach außen: <b>Kern</b> (innerstes Viertel des Radius, ca. 15 Mio. °C, hier läuft die Fusion), <b>Strahlungszone</b> (bis 70 % des Radius; Energie torkelt als Licht Zehntausende bis 170.000 Jahre nach außen), <b>Konvektionszone</b> (äußere 30 %, brodelndes Gas, sichtbar als Granulen), <b>Photosphäre</b> (sichtbare Oberfläche, ca. 5.500 °C), <b>Chromosphäre</b> und <b>Korona</b> (1–3 Mio. °C).</p>' },
-      { titel: 'Zusammensetzung und Drehung', lektion: 'w2-l1', html: '<p>Nach Masse ca. 73 % Wasserstoff, 25 % Helium, 2 % schwerere Elemente. Die Sonne dreht sich am Äquator in etwa 25 Tagen, nahe den Polen in etwa 36 Tagen. Spektraltyp G2V.</p>' },
-      { titel: 'Energie', lektion: 'w2-l3', html: '<p>Proton-Proton-Kette: 4 Protonen werden zu einem Heliumkern, 0,7 % der Masse werden nach E = mc² zu Energie. Pro Sekunde ca. 600 Mio. t Wasserstoff verschmolzen, Leistung ca. 3,8 × 10²⁶ W. Dabei entstehen Neutrinos: ca. 65 Mrd. pro cm² und Sekunde an der Erde.</p>' },
-      { titel: 'Aktivität', lektion: 'w2-l4', html: '<p>Sonnenzyklus von ca. 11 Jahren. Zyklus 25 erreichte sein Maximum im Oktober 2024 und ist seit 2026 in der abnehmenden Phase (Stand Ende 2026). Sonnenwind 400–800 km/s.</p>' },
-      { titel: 'Entstehung und Zukunft', lektion: 'w2-l5', html: '<p>Entstanden vor ca. 4,6 Mrd. Jahren aus einer kollabierenden Gas- und Staubwolke. Sie wird ca. 1 % pro 100 Mio. Jahre heller, in ca. 5 Mrd. Jahren ein Roter Riese und endet als Weißer Zwerg mit gut der Hälfte der heutigen Masse.</p>' }
+      { titel: 'Aufbau', lektion: 'w2-l2', absaetze: [
+        { l: 'w2-l2', at: 'Im innersten Viertel des Radius', html: 'Ganz innen liegt der <b>Kern</b>: das innerste Viertel des Radius, ca. 15 Mio. °C heiß. Nur hier läuft die Fusion.' },
+        { l: 'w2-l2', at: 'ein Lichtteilchen nach winzigen Strecken', html: 'Darüber die <b>Strahlungszone</b> bis 70 % des Radius. Die Energie torkelt dort als Licht Zehntausende bis 170.000 Jahre nach außen.' },
+        { l: 'w2-l2', at: 'Diese Bewegung heißt Konvektion', html: 'In der <b>Konvektionszone</b>, den äußeren 30 %, brodelt heißes Gas auf und ab. Von außen sieht man das als Granulen.' },
+        { l: 'w2-l2', at: 'Was wir als Sonnenscheibe sehen', html: 'Die <b>Photosphäre</b> ist die sichtbare Oberfläche mit ca. 5.500 °C. Darüber liegen <b>Chromosphäre</b> und <b>Korona</b> (<span class="nw">1–3 Mio. °C</span>).' } ] },
+      { titel: 'Zusammensetzung und Drehung', lektion: 'w2-l1', absaetze: [
+        { l: 'w2-l1', at: '73 % aus Wasserstoff', html: 'Nach Masse besteht die Sonne aus ca. 73 % Wasserstoff, 25 % Helium und 2 % schwereren Elementen.' },
+        { l: 'w2-l1', at: 'Am Äquator braucht sie etwa 25 Tage', html: 'Sie dreht sich am Äquator in etwa 25 Tagen, nahe den Polen in etwa 36 Tagen.' },
+        { l: 'w2-l1', at: 'Die Sonne hat den Spektraltyp G2V', html: 'Spektraltyp G2V, umgangssprachlich „Gelber Zwerg“.' } ] },
+      { titel: 'Energie', lektion: 'w2-l3', absaetze: [
+        { l: 'w2-l3', at: 'fehlen etwa 0,7 % der Masse', html: 'Proton-Proton-Kette: 4 Protonen werden zu einem Heliumkern, 0,7 % der Masse werden nach E = mc² zu Energie.' },
+        { l: 'w2-l3', at: 'rund 600 Millionen Tonnen Wasserstoff', html: 'Pro Sekunde verschmelzen ca. 600 Mio. t Wasserstoff, die Leistung beträgt ca. 3,8 × 10²⁶ W.' },
+        { l: 'w2-l3', at: 'Bei der Fusion entstehen auch Neutrinos', html: 'Dabei entstehen Neutrinos: ca. 65 Mrd. pro cm² und Sekunde an der Erde.' } ] },
+      { titel: 'Aktivität', lektion: 'w2-l4', absaetze: [
+        { l: 'w2-l4', at: 'dem Sonnenzyklus', html: 'Die Zahl der Sonnenflecken folgt einem Zyklus von ca. 11 Jahren.' },
+        { l: 'w2-l4', at: 'Der aktuelle Zyklus trägt die Nummer 25', html: 'Zyklus 25 erreichte sein Maximum im Oktober 2024 und ist seit 2026 in der abnehmenden Phase (Stand Ende 2026).' },
+        { l: 'w2-l4', at: 'Dazu kommt der Sonnenwind', html: 'Der Sonnenwind strömt mit 400–800 km/s ins All.' } ] },
+      { titel: 'Entstehung und Zukunft', lektion: 'w2-l5', absaetze: [
+        { l: 'w2-l5', at: 'Am Anfang stand eine kalte, dunkle Wolke', html: 'Entstanden vor ca. 4,6 Mrd. Jahren aus einer kollabierenden Gas- und Staubwolke.' },
+        { l: 'w2-l5', at: 'Weil sich im Kern Helium ansammelt', html: 'Seitdem wird sie langsam heller, um ca. 1 % pro 100 Mio. Jahre.' },
+        { l: 'w2-l5', at: 'In rund 5 Milliarden Jahren geht der Wasserstoff', html: 'In ca. 5 Mrd. Jahren wird sie ein Roter Riese und endet als Weißer Zwerg mit gut der Hälfte der heutigen Masse.' } ] }
     ] },
   { key: 'merkur', lektion: 'w1-l2', name: 'Merkur', kurz: '1. Planet', typ: 'Gesteinsplanet, der kleinste Planet', woche: 4,
     daten: [['Durchmesser', '4.879 km'], ['Abstand zur Sonne', '57,9 Mio. km · 0,39 AE'], ['Ein Jahr', '88 Tage'], ['Eine Drehung', '58,6 Tage'], ['Temperatur', '−180 bis +430 °C'], ['Schwerkraft', '0,38 g'], ['Monde', '0']],
