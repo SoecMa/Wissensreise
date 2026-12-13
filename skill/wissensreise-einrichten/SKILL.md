@@ -53,7 +53,7 @@ Prüfen: `index.html` beginnt mit `<!DOCTYPE html>`; jede JS-Datei außerhalb vo
 - Link zur App; am besten auf dem Handy öffnen.
 - Unter **Fragen** einfach fragen, was man lernen will – große Fragen werden zu Kursvorschlägen, die man annimmt; der nächtliche Lauf baut dann.
 - **Einstellungen** (Bedienhand, Schrift) und **Sicherung** (Herunterladen/Einspielen) unten in der Kursübersicht. Ab und zu eine Sicherung herunterladen.
-- Kleine Optik-Wünsche gehören in `content/eigene.css`, persönliche Regeln in `content/meine-regeln.md` – beides bleibt bei Kern-Updates erhalten. Fehler im Kern bitte an den Herausgeber des Repos melden.
+- Kleine Optik-Wünsche gehören in `content/eigene.css`, persönliche Regeln in `content/meine-regeln.md` – beides bleibt bei Kern-Updates erhalten. Fehler im Kern bitte an den Herausgeber des Repos melden. Wünsche, die nur über den Kern gingen, setzt Claude erst nach einer Warnung und ausdrücklicher Bestätigung um – danach kommen Kern-Updates nur noch nach Rückfrage.
 - Die nächtliche Aufgabe übernimmt neue Kern-Versionen automatisch (mit Sicherung und Selbsttest) und schreibt das in ihre Zusammenfassung.
 
 ## Grenzen

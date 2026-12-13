@@ -10,3 +10,6 @@ Persönliche Regeln dieser App. Sie haben Vorrang vor dem Kern-Leitfaden (`conte
 
 ## Karteikarten (Muster aus meinen Rückmeldungen)
 - (wird vom nächtlichen Lauf ergänzt, wenn Karten ausgetauscht oder entfernt werden)
+
+## Eigene Kern-Änderungen
+(Keine. Falls doch einmal etwas am Kern geändert wird, hier kurz notieren: was, wo, warum.)
