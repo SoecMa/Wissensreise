@@ -210,7 +210,7 @@ body.schrift-gross #app{zoom:1.1}
 .rprog{display:flex;gap:3px;margin:14px 0 16px}.rprog i{flex:1;height:5px;border-radius:2.5px;background:rgba(255,255,255,.08);transition:background-color .35s ease}.rprog i.ok{background:var(--sun)}.rprog i.no{background:var(--bad)}
 .rend{text-align:center;padding:26px 6px 6px}.rend h2{margin:14px 0 4px}.rring{display:block;margin:0 auto}
 .sheet tr.lz{cursor:pointer;transition:background .25s}.sheet tr.lz:active{background:rgba(243,201,107,.14)}
-.sheet .lzs{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s}.sheet .lzs::after{content:'';display:inline-block;width:.58em;height:.58em;margin:0 .12em 0 0;vertical-align:.24em;background:var(--sun);opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat}.sheet .lzs.on,.sheet tr.lz.on{background:rgba(243,201,107,.22)}
+.sheet .lzs{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s}.sheet .lzl{white-space:nowrap}.sheet .lzs:not(:has(.lzl))::after,.sheet .lzl::after{content:'';display:inline-block;width:.58em;height:.58em;margin:0 .12em 0 0;vertical-align:.24em;background:var(--sun);opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat}.sheet .lzs.on,.sheet tr.lz.on{background:rgba(243,201,107,.22)}
 .lexhint{font-size:13px;color:var(--mute);background:rgba(143,183,230,.1);border-radius:12px;padding:8px 12px;margin:12px 0 0}
 </style>
 <link rel="stylesheet" href="content/eigene.css">
@@ -268,7 +268,7 @@ function planet(k,r,opt={}){
 /* ================= Zustand & Speicherung ================= */
 const KEY='kosmos-v1';
 /* Speicherformat: S.v. Kennt dieser Kern ein neueres Format nicht, wird nur gelesen und nie geschrieben. */
-const KERN_VERSION='1.0.0';(window.App=window.App||{}).kernVersion=KERN_VERSION;
+const KERN_VERSION='1.0.1';(window.App=window.App||{}).kernVersion=KERN_VERSION;
 const KV=1;let readOnly=false;
 /* Format-Umstellungen: MIGR[n] hebt einen Stand von Format n auf n+1. Nur hinzufügen, nie ändern oder entfernen.
    Beispiel für später: MIGR[1]=s=>{s.einst=s.einst||{};return s}; dann KV=2. */
@@ -1000,10 +1000,12 @@ function vLex(){
 /* Sprungziel aus dem Lexikon: Datenzeile r[2] = {l:'w2-l1', at:'Textstelle'}; Abschnitt mit absaetze:[{l, at, html}] – jeder Absatz springt zu seiner Stelle. Überschriften springen nicht. */
 const lzOk=z=>!!(z&&z.l&&lessonById(z.l));
 const lzAttr=z=>lzOk(z)?` data-zl="${esc(z.l)}" data-zat="${esc(z.at||'')}"`:'';
-const lzBody=x=>x.absaetze?`<p>${x.absaetze.map(a=>lzOk(a)?`<span class="lzs"${lzAttr(a)}>${a.html}</span>`:a.html).join(' ')}</p>`:(x.html||'');
+/* Das ↗ hängt untrennbar am letzten Wort (sonst rutscht es allein in eine neue Zeile) */
+const lzLast=h=>String(h).replace(/([^\s<>]+)((?:<\/[^>]+>)*)\s*$/,'<span class="lzl">$1</span>$2');
+const lzBody=x=>x.absaetze?`<p>${x.absaetze.map(a=>lzOk(a)?`<span class="lzs"${lzAttr(a)}>${lzLast(a.html)}</span>`:a.html).join(' ')}</p>`:(x.html||'');
 function sheet(p,c,startTop){const nS=c?lexNewS(c,p).map(x=>x.titel):[];
   const d=document.createElement('div');d.className='sheet';
-  d.innerHTML=`<div class="pn" role="dialog" aria-label="${esc(p.name)}"><div class="big"><svg viewBox="${p.svg?'-60 -44 120 88':'-110 -80 220 160'}">${p.svg||planet(p.key,p.key==='saturn'?40:52)}</svg></div><h1 style="font-size:34px">${esc(p.name)}</h1><p class="mute" style="margin-top:4px">${esc(p.typ)}</p><table class="t">${p.daten.map(r=>`<tr${lzOk(r[2])?' class="lz"'+lzAttr(r[2]):''}><td class="mute">${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('')}</table><div class="box b-fact"><div class="bh"><i></i>Besonderheit</div><p>${p.besonders}</p></div>${(p.abschnitte||[]).filter(x=>!x.lektion||S.done[x.lektion]).map(x=>nS.includes(x.titel)?`<div class="lexnew" style="border-radius:12px;margin:0 -8px;padding:0 8px 2px"><h3 style="margin:20px 0 8px">${x.titel} <span class="lpill" style="position:static;vertical-align:3px;margin-left:4px">Neu</span></h3>${lzBody(x)}</div>`:`<h3 style="margin:20px 0 8px">${x.titel}</h3>${lzBody(x)}`).join('')}${(p.abschnitte||[]).some(x=>x.lektion&&!S.done[x.lektion])?`<p class="note" style="margin-top:14px">Weitere Abschnitte erscheinen, sobald du die passenden Lektionen abschließt.</p>`:''}${p.woche?`<p class="note">Ausführlich in Woche ${p.woche}.</p>`:''}<button class="btn full" id="cls">Schließen</button></div>`;
+  d.innerHTML=`<div class="pn" role="dialog" aria-label="${esc(p.name)}"><div class="big"><svg viewBox="${p.svg?'-60 -44 120 88':'-110 -80 220 160'}">${p.svg||planet(p.key,p.key==='saturn'?40:52)}</svg></div><h1 style="font-size:34px">${esc(p.name)}</h1><p class="mute" style="margin-top:4px">${esc(p.typ)}</p><table class="t">${p.daten.map(r=>`<tr${lzOk(r[2])?' class="lz"'+lzAttr(r[2]):''}><td class="mute">${r[0]}</td><td class="r"><b>${r[1]}</b></td></tr>`).join('')}</table><div class="box b-fact"><div class="bh"><i></i>Besonderheit</div>${Array.isArray(p.besonders)?lzBody({absaetze:p.besonders}):`<p>${p.besonders}</p>`}</div>${(p.abschnitte||[]).filter(x=>!x.lektion||S.done[x.lektion]).map(x=>nS.includes(x.titel)?`<div class="lexnew" style="border-radius:12px;margin:0 -8px;padding:0 8px 2px"><h3 style="margin:20px 0 8px">${x.titel} <span class="lpill" style="position:static;vertical-align:3px;margin-left:4px">Neu</span></h3>${lzBody(x)}</div>`:`<h3 style="margin:20px 0 8px">${x.titel}</h3>${lzBody(x)}`).join('')}${(p.abschnitte||[]).some(x=>x.lektion&&!S.done[x.lektion])?`<p class="note" style="margin-top:14px">Weitere Abschnitte erscheinen, sobald du die passenden Lektionen abschließt.</p>`:''}${p.woche?`<p class="note">Ausführlich in Woche ${p.woche}.</p>`:''}<button class="btn full" id="cls">Schließen</button></div>`;
   document.body.appendChild(d);document.documentElement.classList.add('sheet-auf');const close=()=>{d.remove();if(!$('.sheet'))document.documentElement.classList.remove('sheet-auf');document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
   d.onclick=e=>{if(e.target===d)close()};$('#cls',d).onclick=close;stops.push(close);
   /* Antippen einer Zeile oder Überschrift springt zur Stelle im Kurs */
@@ -1056,6 +1058,3 @@ load((App.registry||[]).map(r=>r.file),()=>{
 </script>
 </body>
 </html>
-
-</body></html>
-</body></html>

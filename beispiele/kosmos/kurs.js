@@ -27,7 +27,7 @@ const KOSMOS = {
 KOSMOS.lexikon = [
   { key: 'sonne', lektion: 'w1-l1', name: 'Sonne', kurz: 'unser Stern', typ: 'Stern (Gelber Zwerg, Spektraltyp G2V)', woche: 2,
     daten: [['Durchmesser', '1.392.700 km (109 × Erde)', { l: 'w2-l1', at: '1,39 Millionen km' }], ['Masse', '333.000 × Erde', { l: 'w2-l1', at: '333.000-mal so schwer' }], ['Anteil an der Masse des Sonnensystems', 'rund 99,86 %', { l: 'w2-l1', at: '99,8 %' }], ['Oberflächentemperatur', 'ca. 5.500 °C', { l: 'w2-l1', at: 'ca. 5.500 °C' }], ['Temperatur im Kern', 'ca. 15 Mio. °C', { l: 'w2-l1', at: 'ca. 15 Mio. °C' }], ['Alter', 'ca. 4,6 Mrd. Jahre', { l: 'w2-l3', at: '4,6 Milliarden Jahren' }], ['Licht bis zur Erde', '8 min 19 s', { l: 'w2-l1', at: '8 Minuten und 19 Sekunden' }]],
-    besonders: 'In die Sonne würden rund 1,3 Millionen Erden passen. Jede Sekunde verwandelt sie etwa 4 Millionen Tonnen Masse in Energie.',
+    besonders: [{ l: 'w2-l1', at: 'würden etwa 1,3 Millionen Erden passen', html: 'In die Sonne würden rund 1,3 Millionen Erden passen.' }, { l: 'w2-l3', at: 'verschwinden rund 4 Millionen Tonnen Masse', html: 'Jede Sekunde verwandelt sie etwa 4 Millionen Tonnen Masse in Energie.' }],
     abschnitte: [
       { titel: 'Aufbau', lektion: 'w2-l2', absaetze: [
         { l: 'w2-l2', at: 'Im innersten Viertel des Radius', html: 'Ganz innen liegt der <b>Kern</b>: das innerste Viertel des Radius, ca. 15 Mio. °C heiß. Nur hier läuft die Fusion.' },

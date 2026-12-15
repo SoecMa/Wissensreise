@@ -1,8 +1,9 @@
 {
-  "version": "1.0.0",
-  "datum": "2026-12-09",
+  "version": "1.0.1",
+  "datum": "2026-12-15",
   "format": 1,
   "aenderungen": [
+    "1.0.1: Kasten „Besonderheit“ im Lexikon-Steckbrief kann Sprungziele haben (besonders als Liste von Satzgruppen { l, at, html }, wie absaetze). Einfacher Text bleibt gültig. Das ↗ hängt jetzt untrennbar am letzten Wort einer Satzgruppe.",
     "1.0.0: erste weitergebbare Fassung – Zusammenführen statt Überschreiben beim Geräte-Abgleich, Sicherungen (Herunterladen/Einspielen, täglich automatisch), Einstellungen (Bedienhand, Schriftgröße), eigene.css und konfig.js, Kern/Eigenes getrennt."
   ],
   "umstellungen": []
