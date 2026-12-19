@@ -30,6 +30,8 @@ Paket C – Neues bauen:
    - 'angenommen': den neuen Kurs anlegen (Ordner, kurs.js, Eintrag in kurse.js, Regeldatei content/regeln/<id>.md) und Woche 1 bauen, noch ohne Titelbild; in der Regeldatei „Titelbild: noch offen – Idee: …“ eintragen.
    - Neue Wochen, pro Kurs: die nächste Woche ohne 'file' nur bauen, wenn in diesem Kurs verfuegbar minus erledigt KLEINER ALS 5 ist. Bei genau 5 offenen Lektionen wird für diesen Kurs NICHTS gebaut. Nicht für einen Kurs, dessen Titelbild in diesem Lauf gebaut wurde. Höchstens eine neue Woche pro Lauf. Gründlich mit der Websuche recherchieren, jede Zahl prüfen, eingeplante Fragen einarbeiten, abwechslungsreiche Schaubilder und Animationen bauen, Quellen je Lektion, Lexikon pflegen, Datei in der Kursdatei eintragen.
 
+Danach, wenn noch Zeit ist – Nachrüsten: ältere Lektionen mit neuen Kartentypen aufwerten und älteren Lexikon-Einträgen Sprungziele geben, wie im Kern-Leitfaden unter „Nachrüsten nach dem Update auf Kern 1.1“ beschrieben (höchstens 2 Lektionen und 3 Einträge pro Lauf).
+
 Prüfen vor jedem Veröffentlichen: (a) unabhängiger Faktencheck durch einen separaten Prüf-Agenten; (b) optische Prüfung mit Playwright und Sichtprüfung durch einen separaten Agenten; (c) bei Titelbildern Leistungstest und Gestaltungsprüfung. Alle Befunde einarbeiten.
 
 Veröffentlichen: nur geänderte oder neue Dateien mit publish_files im Modus 'patch'. index.html und content/kern/* nur im Rahmen eines Kern-Updates. Verwende die aktuelle Version aus list_files bzw. get_artifact als base_version. Ist das Artefakt öffentlich geteilt (read ist nicht 'owner'), veröffentliche nichts und schreib das in die Zusammenfassung.

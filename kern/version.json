@@ -1,10 +1,11 @@
 {
-  "version": "1.0.1",
-  "datum": "2026-12-15",
+  "version": "1.1.0",
+  "datum": "2026-12-19",
   "format": 1,
   "aenderungen": [
+    "1.1.0: Karteikarten mit drei Knöpfen (Gewusst / Fast / Nicht gewusst), Nicht gewusst halbiert die Stufe; Runden: neue Karten zuerst, dann gemischt aus allen Stufen; neue Kartentypen: Antworten zur Auswahl (Stufe 0–2), Bild auf der Rückseite, Beschriften, Reihenfolge, Zeitstrahl; Raten vor der Lektion; Stupser vor neuen Lektionen bei vielen fälligen Karten; Probelauf in den Einstellungen; Pastellfarben für die Bewertung.",
     "1.0.1: Kasten „Besonderheit“ im Lexikon-Steckbrief kann Sprungziele haben (besonders als Liste von Satzgruppen { l, at, html }, wie absaetze). Einfacher Text bleibt gültig. Das ↗ hängt jetzt untrennbar am letzten Wort einer Satzgruppe.",
-    "1.0.0: erste weitergebbare Fassung – Zusammenführen statt Überschreiben beim Geräte-Abgleich, Sicherungen (Herunterladen/Einspielen, täglich automatisch), Einstellungen (Bedienhand, Schriftgröße), eigene.css und konfig.js, Kern/Eigenes getrennt."
+    "1.0.0: erste weitergebbare Fassung – Zusammenführen statt Überschreiben beim Geräte-Abgleich, Sicherungen (Herunterladen/Einspielen, täglich automatisch), Einstellungen (Bedienhand, Schriftgröße), eigene.css und konfig.js, Kern/Eigenes getrennt; „Nicht gewusst“ bei neuen Karten wiederholt sie ebenfalls in derselben Runde; Rückseitenbilder größer; Leitfaden: 1–2 besondere Karten pro neuer Lektion, Nachrüsten älterer Lektionen und Lexikon-Einträge."
   ],
   "umstellungen": []
 }

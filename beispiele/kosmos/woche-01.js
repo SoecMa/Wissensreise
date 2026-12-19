@@ -268,14 +268,14 @@ App.addWeek({
       { t: 'Wikipedia: Beobachtbares Universum', u: 'https://de.wikipedia.org/wiki/Beobachtbares_Universum' }
     ],
     cards: [
-      { q: 'Wie lautet unsere „kosmische Adresse“ vom Kleinen zum Großen?', a: 'Erde → Sonnensystem → Milchstraße → Lokale Gruppe → Laniakea-Superhaufen → beobachtbares Universum', at: 'lange Adresse' },
-      { q: 'Wie viel Prozent der Masse des Sonnensystems steckt in der Sonne?', a: 'Rund 99,86 %', at: 'rund 99,86 %' },
+      { q: 'Wie lautet unsere „kosmische Adresse“ vom Kleinen zum Großen?', typ: 'reihenfolge', schritte: ['Erde', 'Sonnensystem', 'Milchstraße', 'Lokale Gruppe', 'Laniakea-Superhaufen', 'Beobachtbares Universum'], a: 'Erde → Sonnensystem → Milchstraße → Lokale Gruppe → Laniakea-Superhaufen → beobachtbares Universum', at: 'lange Adresse' },
+      { q: 'Wie viel Prozent der Masse des Sonnensystems steckt in der Sonne?', kurz: 'Rund 99,86 %', wahl: ['Rund 75 %', 'Rund 50 %'], a: 'Rund 99,86 %', at: 'rund 99,86 %' },
       { q: 'Wie groß ist die Milchstraße und wie viele Sterne hat sie?', a: 'Scheibe rund 100.000 Lichtjahre, 100 bis 400 Milliarden Sterne', at: '100 bis 400 Milliarden Sternen' },
-      { q: 'Wie weit ist die Sonne vom Zentrum der Milchstraße entfernt – und wie lange dauert ein Umlauf?', a: 'Rund 26.000 Lichtjahre; ein Umlauf dauert etwa 230 Millionen Jahre', at: 'Mit rund 230 km/s' },
-      { q: 'Welche große Galaxie ist unser Nachbar – und wie weit ist sie weg?', a: 'Die Andromedagalaxie, 2,5 Millionen Lichtjahre', at: 'Die größte ist die Andromedagalaxie' },
+      { q: 'Wie weit ist die Sonne vom Zentrum der Milchstraße entfernt – und wie lange dauert ein Umlauf?', kurz: 'Rund 26.000 Lichtjahre; ein Umlauf dauert etwa 230 Mio. Jahre', wahl: ['Rund 2.600 Lichtjahre; ein Umlauf dauert etwa 23.000 Jahre', 'Rund 260.000 Lichtjahre; ein Umlauf dauert etwa 2,3 Mrd. Jahre'], a: 'Rund 26.000 Lichtjahre; ein Umlauf dauert etwa 230 Millionen Jahre', at: 'Mit rund 230 km/s' },
+      { q: 'Welche große Galaxie ist unser Nachbar – und wie weit ist sie weg?', kurz: 'Die Andromedagalaxie, 2,5 Millionen Lichtjahre', wahl: ['Die Andromedagalaxie, 25.000 Lichtjahre', 'Die Andromedagalaxie, 2,5 Milliarden Lichtjahre'], a: 'Die Andromedagalaxie, 2,5 Millionen Lichtjahre', at: 'Die größte ist die Andromedagalaxie' },
       { q: 'Was ist Laniakea?', a: 'Unser Superhaufen: rund 100.000 Galaxien, etwa 500 Mio. Lichtjahre groß; hawaiianisch für „unermesslicher Himmel“', at: 'unermesslicher Himmel' },
-      { q: 'Wie groß ist das beobachtbare Universum?', a: 'Rund 93 Milliarden Lichtjahre Durchmesser; es ist 13,8 Milliarden Jahre alt', at: 'Durchmesser von etwa 93 Milliarden' },
-      { q: 'Fußball-Modell: Wie weit ist die Erde von der Fußball-Sonne entfernt?', a: '23,6 Meter – und sie ist nur ein 2-mm-Pfefferkorn', at: 'Stell dir die Sonne als' }
+      { q: 'Wie groß ist das beobachtbare Universum?', kurz: 'Rund 93 Milliarden Lichtjahre Durchmesser', wahl: ['Rund 13,8 Milliarden Lichtjahre Durchmesser', 'Rund 1 Milliarde Lichtjahre Durchmesser'], a: 'Rund 93 Milliarden Lichtjahre Durchmesser; es ist 13,8 Milliarden Jahre alt', at: 'Durchmesser von etwa 93 Milliarden' },
+      { q: 'Fußball-Modell: Wie weit ist die Erde von der Fußball-Sonne entfernt?', kurz: '23,6 Meter', wahl: ['2,4 Meter', '236 Meter'], a: '23,6 Meter – und sie ist nur ein 2-mm-Pfefferkorn', at: 'Stell dir die Sonne als' }
     ],
     quiz: [
       { q: 'Welche dieser Strukturen ist die größte?', o: ['Die Lokale Gruppe', 'Die Milchstraße', 'Der Laniakea-Superhaufen', 'Das Sonnensystem'], a: 2, e: 'Laniakea enthält rund 100.000 Galaxien, darunter die ganze Lokale Gruppe mit der Milchstraße.' },
@@ -314,13 +314,13 @@ App.addWeek({
     ],
     cards: [
       { q: 'Was ist eine Astronomische Einheit (AE)?', a: 'Der mittlere Abstand Erde–Sonne: rund 149,6 Millionen km', at: 'mittlere Abstand zwischen Erde und Sonne' },
-      { q: 'Was ist ein Lichtjahr?', a: 'Eine Strecke (keine Zeit!): die Entfernung, die Licht in einem Jahr zurücklegt – rund 9,46 Billionen km', at: 'keine Zeit, sondern eine Strecke' },
-      { q: 'Wie viele Lichtjahre sind 1 Parsec?', a: '3,26 Lichtjahre (= 206.265 AE)', at: '3,26 Lichtjahre' },
+      { q: 'Was ist ein Lichtjahr?', kurz: 'Eine Strecke: rund 9,46 Billionen km', wahl: ['Eine Zeitspanne: ein Jahr', 'Eine Strecke: rund 9,46 Milliarden km'], a: 'Eine Strecke (keine Zeit!): die Entfernung, die Licht in einem Jahr zurücklegt – rund 9,46 Billionen km', at: 'keine Zeit, sondern eine Strecke' },
+      { q: 'Wie viele Lichtjahre sind 1 Parsec?', kurz: '3,26 Lichtjahre', wahl: ['1 Lichtjahr', '32,6 Lichtjahre'], a: '3,26 Lichtjahre (= 206.265 AE)', at: '3,26 Lichtjahre' },
       { q: 'Eselsbrücke für die Reihenfolge der Planeten?', a: 'Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel: Merkur, Venus, Erde, Mars, Jupiter, Saturn, Uranus, Neptun', at: 'Mein Vater erklärt' },
-      { q: 'Welcher Stern ist der Sonne am nächsten – und wie weit ist er weg?', a: 'Proxima Centauri, 4,24 Lichtjahre', at: 'Proxima Centauri' },
-      { q: 'Wie weit sind Mars, Jupiter und Neptun von der Sonne entfernt (in AE)?', a: 'Mars 1,5 AE · Jupiter 5,2 AE · Neptun 30 AE', at: '0,39 AE' },
-      { q: 'Was ist die Parallaxe?', a: 'Die scheinbare Verschiebung eines nahen Sterns vor dem Hintergrund, weil die Erde um die Sonne läuft. Je kleiner die Parallaxe, desto weiter weg der Stern.', at: 'Diese Verschiebung heißt' },
-      { q: 'Wer maß 1838 als Erster eine Sternparallaxe?', a: 'Friedrich Wilhelm Bessel (Stern 61 Cygni)', at: 'Friedrich Wilhelm Bessel' }
+      { q: 'Welcher Stern ist der Sonne am nächsten – und wie weit ist er weg?', kurz: 'Proxima Centauri, 4,24 Lichtjahre', wahl: ['Sirius, 8,6 Lichtjahre', 'Proxima Centauri, 42 Lichtjahre'], a: 'Proxima Centauri, 4,24 Lichtjahre', at: 'Proxima Centauri' },
+      { q: 'Wie weit sind Mars, Jupiter und Neptun von der Sonne entfernt (in AE)?', kurz: 'Mars 1,5 · Jupiter 5,2 · Neptun 30 AE', wahl: ['Mars 3 · Jupiter 10 · Neptun 100 AE', 'Mars 1,1 · Jupiter 2 · Neptun 8 AE'], a: 'Mars 1,5 AE · Jupiter 5,2 AE · Neptun 30 AE', at: '0,39 AE' },
+      { q: 'Was ist die Parallaxe?', svg: App.kosmosBild.parallax, a: 'Die scheinbare Verschiebung eines nahen Sterns vor dem Hintergrund, weil die Erde um die Sonne läuft. Je kleiner die Parallaxe, desto weiter weg der Stern.', at: 'Diese Verschiebung heißt' },
+      { q: 'Wer maß 1838 als Erster eine Sternparallaxe?', kurz: 'Friedrich Wilhelm Bessel', wahl: ['Johannes Kepler', 'Galileo Galilei'], a: 'Friedrich Wilhelm Bessel (Stern 61 Cygni)', at: 'Friedrich Wilhelm Bessel' }
     ],
     quiz: [
       { q: 'Was ist ein Lichtjahr?', o: ['Eine Zeitspanne', 'Eine Strecke', 'Eine Geschwindigkeit', 'Ein Maß für Helligkeit'], a: 1, e: 'Ein Lichtjahr ist die Strecke, die Licht in einem Jahr zurücklegt.' },
@@ -352,14 +352,14 @@ App.addWeek({
       { t: 'Wikipedia: Ole Rømer', u: 'https://de.wikipedia.org/wiki/Ole_R%C3%B8mer' }
     ],
     cards: [
-      { q: 'Wie schnell ist das Licht?', a: 'Rund 300.000 km/s (exakt 299.792,458 km/s)', at: '299.792,458 km pro Sekunde' },
-      { q: 'Wie lange braucht Licht von der Sonne zur Erde?', a: '8 Minuten 19 Sekunden (gut 8 Minuten)', at: '8 Minuten 19 Sekunden' },
-      { q: 'Wie lange braucht Licht von der Erde zum Mond?', a: 'Etwa 1,3 Sekunden', at: '1,3 Sekunden' },
-      { q: 'Wie lange braucht ein Funksignal zum Mars?', a: 'Je nach Stellung der Planeten 3 bis 22 Minuten (eine Strecke)', at: '3 bis 22 Minuten' },
+      { q: 'Wie schnell ist das Licht?', kurz: 'Rund 300.000 km/s', wahl: ['Rund 30.000 km/s', 'Rund 3 Millionen km/s'], a: 'Rund 300.000 km/s (exakt 299.792,458 km/s)', at: '299.792,458 km pro Sekunde' },
+      { q: 'Wie lange braucht Licht von der Sonne zur Erde?', kurz: 'Gut 8 Minuten', wahl: ['Gut 8 Sekunden', 'Gut 8 Stunden'], a: '8 Minuten 19 Sekunden (gut 8 Minuten)', at: '8 Minuten 19 Sekunden' },
+      { q: 'Wie lange braucht Licht von der Erde zum Mond?', kurz: 'Etwa 1,3 Sekunden', wahl: ['Etwa 13 Sekunden', 'Etwa 8 Minuten'], a: 'Etwa 1,3 Sekunden', at: '1,3 Sekunden' },
+      { q: 'Wie lange braucht ein Funksignal zum Mars?', kurz: '3 bis 22 Minuten', wahl: ['3 bis 22 Sekunden', '3 bis 22 Stunden'], a: 'Je nach Stellung der Planeten 3 bis 22 Minuten (eine Strecke)', at: '3 bis 22 Minuten' },
       { q: 'Mit welcher Formel berechnet man die Laufzeit des Lichts?', a: 't = s / c (Zeit = Strecke ÷ Lichtgeschwindigkeit)', at: 't = s / c' },
       { q: 'Was erreichte Voyager 1 am 18. November 2026?', a: 'Als erstes menschengemachtes Objekt eine Entfernung von einem Lichttag (rund 25,9 Mrd. km)', at: 'einem Lichttag' },
       { q: 'Warum ist ein Blick ins All ein Blick in die Vergangenheit?', a: 'Licht braucht Zeit. Wir sehen Objekte so, wie sie waren, als ihr Licht losgeschickt wurde.', at: 'Weil Licht Zeit braucht' },
-      { q: 'Wer bewies 1676, dass Licht eine endliche Geschwindigkeit hat – und wie?', a: 'Ole Rømer – über die schwankenden Zeitpunkte der Verfinsterungen des Jupitermonds Io', at: 'Ole Rømer' }
+      { q: 'Wer bewies 1676, dass Licht eine endliche Geschwindigkeit hat – und wie?', kurz: 'Ole Rømer – über die Verfinsterungen des Jupitermonds Io', wahl: ['Isaac Newton – mit einem Prisma', 'Galileo Galilei – mit Laternen auf zwei Hügeln'], a: 'Ole Rømer – über die schwankenden Zeitpunkte der Verfinsterungen des Jupitermonds Io', at: 'Ole Rømer' }
     ],
     quiz: [
       { q: 'Wie lange braucht das Sonnenlicht bis zur Erde?', o: ['8 Sekunden', 'Gut 8 Minuten', 'Gut 8 Stunden', '8 Tage'], a: 1, e: '149,6 Mio. km ÷ 299.792 km/s ≈ 499 s ≈ 8 min 19 s.' },
@@ -396,11 +396,12 @@ App.addWeek({
     cards: [
       { q: 'Wie lautet Newtons Gravitationsgesetz – und was passiert bei doppeltem Abstand?', a: 'F = G · m₁ · m₂ / r². Doppelter Abstand → nur noch ¼ der Kraft.', at: 'doppelter Abstand' },
       { q: 'Keplers 1. Gesetz?', a: 'Planeten bewegen sich auf Ellipsen; die Sonne steht in einem Brennpunkt.', at: 'Planeten laufen auf Ellipsen' },
-      { q: 'Keplers 2. Gesetz?', a: 'Flächensatz: In gleichen Zeiten werden gleiche Flächen überstrichen – nahe der Sonne ist ein Planet schneller.', at: 'Flächensatz:' },
-      { q: 'Keplers 3. Gesetz (einfache Form)?', a: 'T² = a³ (T in Erdjahren, a in AE)', at: 'T² = a³' },
-      { q: 'Warum schweben Astronauten in der ISS?', a: 'Sie sind mit der Station im freien Fall um die Erde. Die Schwerkraft ist dort noch knapp 90 % so stark wie am Boden.', at: 'im freien Fall' },
-      { q: 'Wie schnell ist die ISS und wie lange dauert ein Umlauf?', a: 'Etwa 28.000 km/h, ein Umlauf in rund 90 Minuten (in ca. 400 km Höhe)', at: '28.000 km/h' },
-      { q: 'Wie stark ist die Schwerkraft auf Mond und Mars im Vergleich zur Erde?', a: 'Mond etwa ⅙, Mars etwa 0,38', at: 'auf dem Mond nur rund 12 kg' },
+      { q: 'Keplers 2. Gesetz?', svg: App.kosmosBild.kepler, a: 'Flächensatz: In gleichen Zeiten werden gleiche Flächen überstrichen – nahe der Sonne ist ein Planet schneller.', at: 'Flächensatz:' },
+      { q: 'Keplers 3. Gesetz (einfache Form)?', kurz: 'T² = a³', wahl: ['T = a²', 'T³ = a²'], a: 'T² = a³ (T in Erdjahren, a in AE)', at: 'T² = a³' },
+      { q: 'Warum schweben Astronauten in der ISS?', kurz: 'Sie fallen mit der Station frei um die Erde', wahl: ['Dort oben gibt es keine Schwerkraft', 'Die Station schirmt die Schwerkraft ab'], a: 'Sie sind mit der Station im freien Fall um die Erde. Die Schwerkraft ist dort noch knapp 90 % so stark wie am Boden.', at: 'im freien Fall' },
+      { q: 'Wie schnell ist die ISS und wie lange dauert ein Umlauf?', kurz: 'Etwa 28.000 km/h, ein Umlauf in rund 90 Minuten', wahl: ['Etwa 2.800 km/h, ein Umlauf in rund 9 Stunden', 'Etwa 280.000 km/h, ein Umlauf in rund 9 Minuten'], a: 'Etwa 28.000 km/h, ein Umlauf in rund 90 Minuten (in ca. 400 km Höhe)', at: '28.000 km/h' },
+      { q: 'Wann ist die Erde der Sonne am nächsten?', kurz: 'Anfang Januar', wahl: ['Anfang Juli', 'Ende März'], a: 'Anfang Januar (Perihel, rund 147 Mio. km). Am fernsten Anfang Juli (rund 152 Mio. km).', at: 'Anfang Januar' },
+      { q: 'Wie stark ist die Schwerkraft auf Mond und Mars im Vergleich zur Erde?', kurz: 'Mond etwa ⅙, Mars etwa 0,38', wahl: ['Mond etwa ½, Mars etwa 0,9', 'Mond etwa ⅙, Mars etwa 0,9'], a: 'Mond etwa ⅙, Mars etwa 0,38', at: 'auf dem Mond nur rund 12 kg' },
       { q: 'Wann ist die Erde der Sonne am nächsten (Perihel) und wann am fernsten (Aphel) – und warum ist der Juli trotzdem bei uns der wärmste Monat?', a: 'Perihel Anfang Januar (rund 147 Mio. km), Aphel Anfang Juli (rund 152 Mio. km). Der Abstand schwankt nur um gut 3 % (die Einstrahlung um knapp 7 %); die Jahreszeiten macht die Neigung der Erdachse (rund 23,4°).', at: 'Anfang Januar am sonnennächsten' }
     ],
     quiz: [
@@ -439,14 +440,14 @@ App.addWeek({
       { t: 'IAU/IMO: Definitionen von Meteoroid, Meteor und Meteorit', u: 'https://imo.net/definitions-of-terms-in-meteor-astronomy-iau' }
     ],
     cards: [
-      { q: 'Nenne das elektromagnetische Spektrum von langen zu kurzen Wellen.', a: 'Radio – Mikrowellen – Infrarot – sichtbares Licht – Ultraviolett – Röntgen – Gamma', at: 'Radiowellen, Mikrowellen und Infrarot' },
-      { q: 'Welchen Wellenlängenbereich sieht das menschliche Auge?', a: 'Etwa 380 bis 750 Nanometer (Violett bis Rot)', at: '380 bis 750 Nanometern' },
+      { q: 'Nenne das elektromagnetische Spektrum von langen zu kurzen Wellen.', typ: 'reihenfolge', schritte: ['Radio', 'Mikrowellen', 'Infrarot', 'Sichtbares Licht', 'Ultraviolett', 'Röntgen', 'Gamma'], a: 'Radio – Mikrowellen – Infrarot – sichtbares Licht – Ultraviolett – Röntgen – Gamma', at: 'Radiowellen, Mikrowellen und Infrarot' },
+      { q: 'Welchen Wellenlängenbereich sieht das menschliche Auge?', kurz: 'Etwa 380 bis 750 Nanometer', wahl: ['Etwa 38 bis 75 Nanometer', 'Etwa 3.800 bis 7.500 Nanometer'], a: 'Etwa 380 bis 750 Nanometer (Violett bis Rot)', at: '380 bis 750 Nanometern' },
       { q: 'Warum schickt man Teleskope ins All?', a: 'Die Atmosphäre blockiert viele Wellenlängen (Röntgen, Gamma, viel UV und Infrarot) und lässt Sterne flimmern.', at: 'Die Atmosphäre schützt uns' },
-      { q: 'Was verraten Spektrallinien?', a: 'Sie sind Fingerabdrücke der Elemente: Zusammensetzung, Temperatur und Bewegung eines Objekts', at: 'Fingerabdruck' },
-      { q: 'Wo und wann wurde Helium entdeckt?', a: '1868 im Sonnenspektrum (benannt nach Helios); auf der Erde erst 1895', at: 'nach dem griechischen Sonnengott' },
-      { q: 'Was bedeutet Rotverschiebung?', a: 'Die Spektrallinien sind zum Roten verschoben: Das Objekt bewegt sich von uns weg.', at: 'Rotverschiebung' },
-      { q: 'James-Webb-Teleskop: Start, Spiegel, Wellenlänge?', a: 'Gestartet am 25.12.2021, 6,5-m-Spiegel aus 18 Goldsegmenten, beobachtet im Infrarot, 1,5 Mio. km von der Erde', at: 'James Webb (JWST)' },
-      { q: 'Hubble-Teleskop: Start und Spiegel?', a: 'Gestartet 1990, 2,4-m-Spiegel, umkreist die Erde in rund 500 km Höhe', at: '2,4 m' },
+      { q: 'Was verraten Spektrallinien?', svg: App.kosmosBild.lines, a: 'Sie sind Fingerabdrücke der Elemente: Zusammensetzung, Temperatur und Bewegung eines Objekts', at: 'Fingerabdruck' },
+      { q: 'Wo und wann wurde Helium entdeckt?', kurz: '1868 im Sonnenspektrum', wahl: ['1868 in einem Bergwerk', '1920 in einem Meteoriten'], a: '1868 im Sonnenspektrum (benannt nach Helios); auf der Erde erst 1895', at: 'nach dem griechischen Sonnengott' },
+      { q: 'Was bedeutet Rotverschiebung?', kurz: 'Das Objekt bewegt sich von uns weg', wahl: ['Das Objekt kommt auf uns zu', 'Das Objekt ist besonders heiß'], a: 'Die Spektrallinien sind zum Roten verschoben: Das Objekt bewegt sich von uns weg.', at: 'Rotverschiebung' },
+      { q: 'James-Webb-Teleskop: Start, Spiegel, Wellenlänge?', kurz: '2021 gestartet, 6,5-m-Spiegel, Infrarot', wahl: ['1990 gestartet, 2,4-m-Spiegel, sichtbares Licht', '2021 gestartet, 2,4-m-Spiegel, Röntgenlicht'], a: 'Gestartet am 25.12.2021, 6,5-m-Spiegel aus 18 Goldsegmenten, beobachtet im Infrarot, 1,5 Mio. km von der Erde', at: 'James Webb (JWST)' },
+      { q: 'Hubble-Teleskop: Start und Spiegel?', kurz: '1990 gestartet, 2,4-m-Spiegel', wahl: ['2021 gestartet, 6,5-m-Spiegel', '1975 gestartet, 1-m-Spiegel'], a: 'Gestartet 1990, 2,4-m-Spiegel, umkreist die Erde in rund 500 km Höhe', at: '2,4 m' },
       { q: 'Meteoroid, Meteor, Meteorit – was ist was?', a: 'Meteoroid: kleiner Brocken im All. Meteor: die Leuchtspur, wenn er in der Luft verglüht (Sternschnuppe). Meteorit: der Rest, der am Boden ankommt.', at: 'kein Gegenstand, sondern die Leuchterscheinung' },
       { q: 'Was unterscheidet einen Kometen von einem Asteroiden?', a: 'Asteroiden sind aus Gestein und/oder Metall, meist im Gürtel zwischen Mars und Jupiter. Kometen sind eisreich; nahe der Sonne bilden sie eine Koma und oft einen Schweif. Sie kommen aus Kuipergürtel und Oortscher Wolke.', at: 'schmutziger Schneeball' }
     ],

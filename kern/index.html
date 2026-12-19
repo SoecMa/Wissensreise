@@ -122,7 +122,7 @@ input[type=number]{font-size:16px;background:var(--panel);color:var(--ink);borde
 .fc{perspective:1200px;margin:16px 0}
 /* Beide Seiten liegen in derselben Rasterzelle: die Karte wächst automatisch mit der längeren Seite, nichts liegt absolut über dem Text */
 .fc .in{position:relative;display:grid;min-height:280px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
-.fc.flip .in{transform:rotateY(180deg)}
+.fc.flip .in{transform:rotateY(180deg)}.fc:not(.flip) .backf,.fc.flip .front{pointer-events:none}.fc:not(.flip) .backf *,.fc.flip .front *{pointer-events:none}
 .fc .face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:14px 22px 12px;display:flex;flex-direction:column;text-align:center;border:1px solid var(--line)}
 .fc .front{background:var(--panel)}
 .fc .backf{background:#2f3a4a;transform:rotateY(180deg)}
@@ -134,10 +134,16 @@ input[type=number]{font-size:16px;background:var(--panel);color:var(--ink);borde
 .hl{animation:hl 2.6s ease}@keyframes hl{0%,40%{box-shadow:0 0 0 3px rgba(243,201,107,.7);background-color:rgba(243,201,107,.12)}100%{box-shadow:0 0 0 0 transparent}}
 .les>p.hl,.les>ul.hl,.les>h2.hl{border-radius:8px;padding:4px 8px;margin-inline:-8px}
 .backchip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:25;border:0;border-radius:22px;background:var(--sun);color:#1c2029;font-weight:500;padding:11px 20px;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap}
-.fc .face .hint{font-size:13px;color:var(--dim);padding:8px 0 4px}
-.rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rate .no{background:rgba(236,143,143,.2)}
-.rate .ok{background:rgba(143,211,168,.25)}
+.fc .face .hint,.fc .face .look{font-size:14px;line-height:20px;height:20px;padding:8px 12px 4px;margin:0;box-sizing:content-box}.fc .face .hint{color:var(--dim)}
+.rate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rate .btn{border:0;font-weight:600}
+.rate .no{background:#f4a9a9;color:#4a1c1c}
+.rate .fast{background:#f6d88f;color:#4a3610}
+.rate .ok{background:#a9e5c3;color:#173f2a}
+.wahl{display:grid;gap:8px;margin:4px 0 6px}.wahl button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;text-align:left;cursor:pointer}.wahl button.r{background:#a9e5c3;color:#173f2a;border-color:transparent}.wahl button.f{background:#f4a9a9;color:#4a1c1c;border-color:transparent}
+.fc .kbild{margin:2px auto 0;width:100%;max-width:340px}.fc .kbild svg{display:block;width:100%;height:auto;max-height:230px;margin:0 auto}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 14px 16px;margin:16px 0}.lab .k{font-size:13px;color:var(--mute);text-align:center}.lab .x{font-size:19px;font-weight:500;text-align:center;margin:6px 0 8px}.lab .pic{position:relative}.lab .pic svg{display:block;width:100%;height:auto}.lab .bx{position:absolute;transform:translate(-50%,-50%);width:27%;min-height:28px;padding:3px 4px;box-sizing:border-box;border-radius:9px;border:1.5px dashed rgba(255,255,255,.35);background:#232836;color:inherit;font:inherit;font-size:12px;line-height:1.15;cursor:pointer;hyphens:manual}.lab .bx.voll{border-style:solid;border-color:rgba(255,255,255,.5)}.lab .bx.r{background:#a9e5c3;color:#173f2a;border-color:transparent}.lab .bx.f{background:#f4a9a9;color:#4a1c1c;border-color:transparent}.lab .bx small{display:block;font-size:10.5px;opacity:.8}.lab .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.lab .chips button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13.5px;padding:7px 11px;border-radius:999px;cursor:pointer}.lab .chips button.sel{background:var(--sun);color:#2a2010;border-color:transparent}.lab .chips button.weg{visibility:hidden}.lab .note{text-align:center;margin:10px 0 0}
+.rf{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:6px}.rf li{display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:6px 10px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.28);cursor:pointer}.rf li.voll{border-style:solid;border-color:rgba(255,255,255,.4)}.rf li.r{background:#a9e5c3;color:#173f2a;border-color:transparent}.rf li.f{background:#f4a9a9;color:#4a1c1c;border-color:transparent}.rfl li .nr:empty{background:none;border:1.5px dashed rgba(255,255,255,.35)}.rf .nr{flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:12px;font-weight:600}.rf li.r .nr,.rf li.f .nr{background:rgba(0,0,0,.12)}.rf .tx small{display:block;font-size:12px;opacity:.8}.zs{position:relative;height:74px;margin:18px 8px 6px;cursor:pointer;touch-action:manipulation}.zs .zl{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}.zs i{position:absolute;top:24px;width:2px;height:16px;margin-left:-1px;background:rgba(255,255,255,.35)}.zs b{position:absolute;top:46px;transform:translateX(-50%);font-size:11px;font-weight:400;color:var(--mute)}.zs .zm,.zs .zr{position:absolute;top:8px;width:0;height:0}.zs .zm::before{content:'';position:absolute;left:-9px;top:0;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--sun);box-shadow:0 0 0 2px #141821}.zs .zm.r::before{background:#a9e5c3}.zs .zm.g::before{background:#f6d88f}.zs .zm.f::before{background:#f4a9a9}.zs .zr{top:36px;transform:translateX(-50%);width:auto;height:auto;font-size:12px;font-weight:600;color:#173f2a;background:#a9e5c3;border-radius:6px;padding:1px 5px;white-space:nowrap}.zj{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 0}.zj .btn{width:44px;padding:8px 0}.zj span{min-width:120px;text-align:center;font-size:18px;font-weight:600}.raten{border:1px solid rgba(243,201,107,.35);background:rgba(243,201,107,.07);border-radius:16px;padding:12px 14px;margin:14px 0}.raten h3{margin:0 0 4px}.raten .rq{margin:12px 0 0}.raten .rq p{margin:0 0 6px;font-weight:500}.raten .wahl button.sel{background:var(--sun);color:#2a2010;border-color:transparent}.raten .tip{font-size:14px;color:var(--mute);margin:6px 0 0}
 /* Lexikon */
 .lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .lex button{position:relative}.lpill{position:absolute;top:7px;right:7px;background:var(--sun);color:#1b1f2a;font-size:11px;font-weight:600;border-radius:8px;padding:2px 7px;line-height:1.4}
@@ -207,7 +213,7 @@ body.schrift-gross #app{zoom:1.1}
 .nw{white-space:nowrap}
 .mc{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap;vertical-align:.08em;margin:0 .05em}.mc i{display:block;background:currentColor;flex:none}.mc i.d{width:.34em;height:.34em;border-radius:50%}.mc i.l{width:1.05em;height:.22em;border-radius:.11em}
 /* Fortschritt beim Wiederholen: ein Segment je Karte – leer = offen, gelb = gewusst, rot = noch falsch */
-.rprog{display:flex;gap:3px;margin:14px 0 16px}.rprog i{flex:1;height:5px;border-radius:2.5px;background:rgba(255,255,255,.08);transition:background-color .35s ease}.rprog i.ok{background:var(--sun)}.rprog i.no{background:var(--bad)}
+.rprog{display:flex;gap:3px;margin:14px 0 16px}.rprog i{flex:1;height:5px;border-radius:2.5px;background:rgba(255,255,255,.08);transition:background-color .35s ease}.rprog i.ok{background:#a9e5c3}.rprog i.fast{background:#f6d88f}.rprog i.no{background:#f4a9a9}.rprog i.nach{background:linear-gradient(90deg,#f4a9a9 50%,#a9e5c3 50%)}
 .rend{text-align:center;padding:26px 6px 6px}.rend h2{margin:14px 0 4px}.rring{display:block;margin:0 auto}
 .sheet tr.lz{cursor:pointer;transition:background .25s}.sheet tr.lz:active{background:rgba(243,201,107,.14)}
 .sheet .lzs{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s}.sheet .lzl{white-space:nowrap}.sheet .lzs:not(:has(.lzl))::after,.sheet .lzl::after{content:'';display:inline-block;width:.58em;height:.58em;margin:0 .12em 0 0;vertical-align:.24em;background:var(--sun);opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9L9 3M4.2 3H9v4.8'/%3E%3C/svg%3E") center/contain no-repeat}.sheet .lzs.on,.sheet tr.lz.on{background:rgba(243,201,107,.22)}
@@ -268,7 +274,7 @@ function planet(k,r,opt={}){
 /* ================= Zustand & Speicherung ================= */
 const KEY='kosmos-v1';
 /* Speicherformat: S.v. Kennt dieser Kern ein neueres Format nicht, wird nur gelesen und nie geschrieben. */
-const KERN_VERSION='1.0.1';(window.App=window.App||{}).kernVersion=KERN_VERSION;
+const KERN_VERSION='1.1.0';(window.App=window.App||{}).kernVersion=KERN_VERSION;
 const KV=1;let readOnly=false;
 /* Format-Umstellungen: MIGR[n] hebt einen Stand von Format n auf n+1. Nur hinzufügen, nie ändern oder entfernen.
    Beispiel für später: MIGR[1]=s=>{s.einst=s.einst||{};return s}; dann KV=2. */
@@ -398,14 +404,24 @@ const stPill=b=>{b=Math.min(MAXB,b||0);return`<span class="pill" style="flex:non
 const inDays=d=>d<=0?'heute':d===1?'morgen':`in ${d} Tagen`;
 function unseen(l){if(!S.done[l.id])return 0;S.seen=S.seen||{};return l.blocks.filter(b=>b.neu&&!S.seen[b.neu]).length}
 function syncCards(){let ch=0;const t=today();allLessons().forEach(({l})=>{if(S.done[l.id]&&!unseen(l))cardsOf(l).forEach(c=>{if(!S.cards[c.id]){S.cards[c.id]={b:0,due:t};ch++}})});if(ch)save();return ch}
-function cardsOf(l){return(l.cards||[]).map((c,i)=>({id:l.id+'-k'+(i+1),q:c.q,a:c.a,at:c.at,lesson:l})).filter(c=>!(S.cards[c.id]&&S.cards[c.id].x))}
+function cardsOf(l){return(l.cards||[]).map((c,i)=>Object.assign({},c,{id:l.id+'-k'+(i+1),lesson:l})).filter(c=>!(S.cards[c.id]&&S.cards[c.id].x))}
 let jump=null,lexBack=null,lexNoScroll=false;
-let cardFilter='alle';
+let cardFilter='alle';const stupsOk=new Set();
+/* Probelauf: alle besonderen Karten, jeweils leichte (Stufe 1) und schwere (Stufe 4) Form; bewertet wird nichts */
+function probeKarten(){const L=[];allLessons().forEach(({w,l})=>(l.cards||[]).forEach((c0,i)=>{const c=Object.assign({},c0,{id:l.id+'-k'+(i+1),lesson:l,w});const zwei=c.typ||c.wahl;if(!zwei&&!c.svg)return;
+  (zwei?[1,4]:[3]).forEach(g=>L.push(Object.assign({},c,{id:c.id+'#'+g,_stg:g,_probe:1})))}));return L}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='probe'){const L=probeKarten();if(!L.length){toast('Noch keine besonderen Karten');return}go('karten');setTimeout(()=>review(L,false,{q:L.slice(),right:0,total:L.length,ids:L.map(c=>c.id),res:{},hist:[],probe:true}),60)}});
+const ratenOpts=(id,i,r)=>{const k='_o'+i;return r[k]||(r[k]=r.wahl.slice().sort(()=>Math.random()-.5))};
 function allCards(k){return allLessons(k&&k!=='alle'?k:null).flatMap(({w,l})=>cardsOf(l).map(c=>Object.assign(c,{w})))}
 function dueCards(k){const t=today();return allCards(k).filter(c=>S.cards[c.id]&&S.cards[c.id].due<=t)}
-/* Wiederholen in Runden zu je 20 Karten: zuerst die am längsten überfälligen, bei Gleichstand die niedrigere Stufe */
+/* Wiederholen in Runden zu je 20 Karten: zuerst neue Karten (frisch aus der Lektion), danach aus jeder Stufe ein fairer Anteil
+   (reihum, innerhalb einer Stufe die am längsten überfälligen zuerst), dieser Teil gemischt */
 const RUNDE=20;
-function rundeKarten(k){const L=dueCards(k).slice().sort((a,b)=>{const x=S.cards[a.id],y=S.cards[b.id];return(x.due-y.due)||(x.b-y.b)});return L.slice(0,RUNDE)}
+function rundeKarten(k){const L=dueCards(k),neu=L.filter(c=>!S.cards[c.id].b).slice(0,RUNDE),G={};
+  L.filter(c=>S.cards[c.id].b).forEach(c=>{(G[S.cards[c.id].b]=G[S.cards[c.id].b]||[]).push(c)});
+  const st=Object.keys(G).sort((a,b)=>b-a).map(b=>G[b].sort((x,y)=>S.cards[x.id].due-S.cards[y.id].due));
+  const rest=[];let i=0;while(neu.length+rest.length<RUNDE&&st.some(g=>g.length)){const g=st[i%st.length];if(g.length)rest.push(g.shift());i++}
+  return neu.concat(rest.sort(()=>Math.random()-.5))}
 function badge(){const n=dueCards().length,b=$('#due');if(!b)return;b.hidden=!n;b.textContent=n}
 /* Lexikon: was ist neu? Eintrag bzw. Abschnitt gilt als neu, solange er freigeschaltet, aber noch nicht gesehen ist */
 const lexOpen=p=>!p.lektion||S.done[p.lektion],lexKey=(c,p)=>c.id+'|'+p.name,secKey=(c,p,x)=>lexKey(c,p)+'#'+x.titel;
@@ -468,7 +484,7 @@ function vKurse(){
   const vs=FR.filter(f=>['vorschlag','angenommen','ueberarbeiten'].includes(f.status));
   h+=`</div>`;
   if(vs.length)h+=`<h2>In Vorbereitung</h2>${vs.map(f=>`<button class="ls" data-go="fragen" data-ff="${esc(f.id)}"><span class="ck" style="border-color:var(--blue);color:var(--blue)">+</span><span class="tt">${esc((f.vorschlag&&f.vorschlag.titel)||f.frage||'Neuer Kurs')}</span><span class="mn">${f.status==='vorschlag'?'Vorschlag ansehen':f.status==='ueberarbeiten'?'wird überarbeitet':'wird gebaut'}</span></button>`).join('')}`;
-  h+=`<p class="note" style="margin-top:18px">Ein neues Thema? Stell unter „Fragen“ einfach eine Frage dazu. Ist sie zu groß für eine Ergänzung, bekommst du einen Kursvorschlag.</p><details id="keinst" style="margin:34px 0 0"><summary class="small mute" style="cursor:pointer">Einstellungen …</summary><div class="card" style="margin-top:12px"><p class="small" style="margin:0 0 6px"><b>Bedienhand</b></p><p class="small mute" style="margin:0 0 8px">Tasten zum Halten oder schnellen Tippen (z. B. die Morsetaste) stehen auf dieser Seite.</p><div class="seg">${[['rechts','Rechts'],['links','Links']].map(([k,t])=>`<button class="lf es${einst().hand===k?' on':''}" data-e="hand" data-v="${k}">${t}</button>`).join('')}</div><p class="small" style="margin:16px 0 8px"><b>Schriftgröße</b></p><div class="seg">${[['normal','Normal'],['gross','Größer']].map(([k,t])=>`<button class="lf es${einst().schrift===k?' on':''}" data-e="schrift" data-v="${k}">${t}</button>`).join('')}</div><p class="note" style="margin:16px 0 0">App-Kern ${KERN_VERSION}</p></div></details><details id="ksich" style="margin:18px 0 0"><summary class="small mute" style="cursor:pointer">Sicherung …</summary><div class="card" style="margin-top:12px"><p class="small mute" style="margin:0 0 10px">Dein Fortschritt, deine Karten und Fragen als Datei. Zusätzlich legt die App jeden Tag automatisch eine Sicherung an.</p><div style="display:flex;gap:10px"><button class="btn" id="sdl" style="flex:1">Herunterladen</button><button class="btn" id="scp" style="flex:1">Kopieren</button></div>
+  h+=`<p class="note" style="margin-top:18px">Ein neues Thema? Stell unter „Fragen“ einfach eine Frage dazu. Ist sie zu groß für eine Ergänzung, bekommst du einen Kursvorschlag.</p><details id="keinst" style="margin:34px 0 0"><summary class="small mute" style="cursor:pointer">Einstellungen …</summary><div class="card" style="margin-top:12px"><p class="small" style="margin:0 0 6px"><b>Bedienhand</b></p><p class="small mute" style="margin:0 0 8px">Tasten zum Halten oder schnellen Tippen (z. B. die Morsetaste) stehen auf dieser Seite.</p><div class="seg">${[['rechts','Rechts'],['links','Links']].map(([k,t])=>`<button class="lf es${einst().hand===k?' on':''}" data-e="hand" data-v="${k}">${t}</button>`).join('')}</div><p class="small" style="margin:16px 0 8px"><b>Schriftgröße</b></p><div class="seg">${[['normal','Normal'],['gross','Größer']].map(([k,t])=>`<button class="lf es${einst().schrift===k?' on':''}" data-e="schrift" data-v="${k}">${t}</button>`).join('')}</div><p class="small" style="margin:16px 0 6px"><b>Kartentypen ausprobieren</b></p><p class="small mute" style="margin:0 0 8px">Zeigt alle besonderen Karten (Auswahl, Bilder, Beschriften, Reihenfolge, Zeitstrahl) in der leichten und der schweren Form. Ändert nichts an deinem Fortschritt.</p><button class="btn full" id="probe">Probelauf starten</button><p class="note" style="margin:16px 0 0">App-Kern ${KERN_VERSION}</p></div></details><details id="ksich" style="margin:18px 0 0"><summary class="small mute" style="cursor:pointer">Sicherung …</summary><div class="card" style="margin-top:12px"><p class="small mute" style="margin:0 0 10px">Dein Fortschritt, deine Karten und Fragen als Datei. Zusätzlich legt die App jeden Tag automatisch eine Sicherung an.</p><div style="display:flex;gap:10px"><button class="btn" id="sdl" style="flex:1">Herunterladen</button><button class="btn" id="scp" style="flex:1">Kopieren</button></div>
 <p class="small" style="margin:18px 0 6px"><b>Sicherung einspielen</b></p><input type="file" id="sfile" accept=".json,application/json" style="font:inherit;font-size:13px;max-width:100%"><textarea id="stxt" placeholder="… oder kopierten Text hier einfügen" style="margin-top:8px;min-height:70px;width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:var(--card2,#262b38);color:inherit;border:1px solid rgba(255,255,255,.15);font:inherit;font-size:14px"></textarea><div id="sprev" class="small" style="margin-top:8px"></div></div></details>${App.courses.length>1?`<details id="kdel" style="margin:18px 0 10px"><summary class="small mute" style="cursor:pointer">Kurs entfernen …</summary><div class="card" style="margin-top:12px"><p class="small mute" style="margin:0 0 10px">Fortschritt und Karten des Kurses werden gelöscht, beim nächsten Durchlauf auch alle Dateien. Das lässt sich nicht rückgängig machen.</p><label class="small" style="display:block;margin-bottom:6px">Welcher Kurs?</label><select id="kdsel" style="width:100%;padding:10px;border-radius:10px;background:var(--card2,#262b38);color:inherit;border:1px solid rgba(255,255,255,.15);font:inherit"><option value="">– bitte wählen –</option>${App.courses.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('')}</select><label class="small" style="display:block;margin:14px 0 6px">Zur Bestätigung <b>löschen</b> eintippen:</label><input id="kdtxt" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:var(--card2,#262b38);color:inherit;border:1px solid rgba(255,255,255,.15);font:inherit"><button class="btn full" id="kdgo" disabled style="margin-top:16px;opacity:.4;background:var(--coral);color:#1b1f2a">Kurs endgültig entfernen</button></div></details>`:''}</div>`;
   A.innerHTML=h;
   $$('.es').forEach(b=>b.onclick=()=>{S.einst=Object.assign({},S.einst,{[b.dataset.e]:b.dataset.v});save();render();const d=$('#keinst');if(d)d.open=true});
@@ -637,7 +653,7 @@ function vStart(){
   else if(all.length&&weeksOf(c.id).some(w=>!quizOk(c.id,w.n)))h+=quizCard(c,weeksOf(c.id).find(w=>!quizOk(c.id,w.n)));
   else if(all.length){h+=`<div class="card cont"><div><div class="lbl">Alles erledigt</div><div class="nm">Die nächste Woche ist in Vorbereitung</div><div class="small mute">Wiederhole bis dahin deine Karteikarten.</div></div></div>`}
   h+=`<div class="stats"><div class="stat"><b>${done}</b><span>von ${totalPlanned(c.id)} Lektionen</span></div><div class="stat"><b>${myCards}</b><span>Karten im Kurs</span></div><button class="stat" data-go="karten"><b style="color:${nDue?'var(--coral)':'inherit'}">${nDue}</b><span>heute fällig${multi()?' (alle)':''}</span></button></div>`;
-  if(myCards)h+=`<button class="btn full" id="kcards" style="margin-top:10px">Karten dieses Kurses üben${nDueK?` · ${nDueK} fällig`:''}</button>`;
+  if(myCards)h+=`<button class="btn full" id="kcards" style="margin-top:10px">Karten dieses Kurses üben${nDueK?` · ${nDueK}&nbsp;fällig`:''}</button>`;
   h+=`<h2>Lehrplan</h2><div class="weeks">`;
   c.weeks.forEach(cw=>{const w=weekOf(c.id,cw.n);
     if(w){const d=w.lessons.filter(l=>S.done[l.id]).length,p=Math.round(d/w.lessons.length*100),nw=w.lessons.some(l=>unseen(l)||(l.neu&&!S.done[l.id]&&d>0));
@@ -738,7 +754,11 @@ function vLesson(id){
   const r=lessonById(id);if(!r){A.innerHTML=top('Lektion','start')+`<div class="wrap"><div class="empty">Diese Lektion gibt es noch nicht.</div></div>`;return}
   const{w,l}=r;const i=w.lessons.indexOf(l);S.last=id;S.kurs=w.kurs;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   let h=top(`Woche ${w.n} · Lektion ${i+1}`,'woche-'+w.n,`<button class="markbtn" id="mk" aria-label="Frage markieren"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Frage</span></button><span class="pr">${i+1}/${w.lessons.length}</span>`)+`<div class="wrap les"><h1>${esc(l.title)}</h1><div class="meta">${l.min} Minuten · ${esc(l.lead||'')}</div><div class="mkhint" id="mkh" hidden>Tippe auf ein Wort – und für mehr auf ein zweites Wort. Oder tippe auf ein Schaubild.</div>`;
+  /* Raten vor der Lektion: erst tippen, Auflösung beim Lesen und am Ende */
+  const tipps=(S.tipps||{})[id]||{};
+  if(l.raten&&l.raten.length&&!S.done[id])h+=`<div class="raten"><h3>Erst mal raten</h3><p class="small mute" style="margin:0">Keine Ahnung? Macht nichts – einfach tippen. Die Auflösung steht in der Lektion.</p>${l.raten.map((r,i)=>`<div class="rq" data-r="${i}"><p>${r.q}</p><div class="wahl">${ratenOpts(id,i,r).map(o=>`<button data-o="${esc(o)}"${tipps[i]===o?' class="sel"':''}>${o}</button>`).join('')}</div>${tipps[i]!=null?`<p class="tip">Dein Tipp: ${tipps[i]} – mal sehen …</p>`:''}</div>`).join('')}</div>`;
   h+=l.blocks.map(b=>wrapNew(b,l,block(b))).join('');
+  if(l.raten&&Object.keys(tipps).length)h+=`<div class="raten"><h3>Deine Tipps</h3>${l.raten.map((r,i)=>tipps[i]==null?'':`<div class="rq"><p>${r.q}</p><p class="small" style="margin:0">Richtig: <b>${r.wahl[0]}</b>${tipps[i]===r.wahl[0]?' – <span style="color:#a9e5c3">getroffen!</span>':` – dein Tipp: ${tipps[i]}`}</p>${r.erkl?`<p class="tip">${r.erkl}</p>`:''}</div>`).join('')}</div>`;
   if(l.quellen&&l.quellen.length)h+=`<details class="src"><summary>Quellen · ${l.quellen.length}</summary><ul>${l.quellen.map(q=>`<li>${/^https:\/\//.test(q.u||'')?`<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>`:esc(q.t)}</li>`).join('')}</ul></details>`;
   if(l.quiz&&l.quiz.length){h+=`<h2>Kurz geprüft</h2><div id="lq"></div>`}
   const cs=cardsOf(l);
@@ -749,6 +769,9 @@ function vLesson(id){
   $$('[data-w]').forEach(el=>{const f=App.widgets[el.dataset.w];if(!f){el.innerHTML='<p class="note">Schaubild wird geladen …</p>';return}
     try{const st=f(el,JSON.parse(el.dataset.p||'{}'));if(typeof st==='function')stops.push(st)}catch(e){el.innerHTML='<p class="note">Dieses Schaubild konnte nicht geladen werden.</p>';console.error(e)}});
   underline(id);markSetup(w,l);
+  $$('.raten .rq[data-r] .wahl button').forEach(b=>b.onclick=()=>{const i=b.closest('.rq').dataset.r;S.tipps=S.tipps||{};S.tipps[id]=Object.assign({},S.tipps[id],{[i]:b.dataset.o});save();const box=b.closest('.rq');$$('button',box).forEach(x=>x.classList.toggle('sel',x===b));let t=$('.tip',box);if(!t){t=document.createElement('p');t.className='tip';box.appendChild(t)}t.textContent='Dein Tipp: '+b.textContent+' – mal sehen …'});
+  /* Kleiner Stupser: viele Karten fällig und neue Lektion → erst wiederholen? */
+  if(!S.done[id]&&!stupsOk.has(id)){const nd=dueCards().length;if(nd>=20){stupsOk.add(id);const sh=document.createElement('div');sh.className='csheet';sh.innerHTML=`<div class="card"><h3 style="margin:0 0 6px">Erst mal ${Math.min(RUNDE,nd)} Karten?</h3><p class="small mute" style="margin:0 0 14px">Es sind ${nd} Karten fällig. Wer zuerst wiederholt, behält mehr – die neue Lektion läuft nicht weg.</p><button class="btn pri full" id="stk">${Math.min(RUNDE,nd)} Karten wiederholen</button><button class="lnk" id="stw" style="display:block;margin:14px auto 0">Trotzdem zur Lektion</button></div>`;document.body.appendChild(sh);const zu=()=>sh.remove();stops.push(zu);$('#stw',sh).onclick=zu;sh.onclick=e=>{if(e.target===sh)zu()};$('#stk',sh).onclick=()=>{zu();cardFilter='alle';go('karten');setTimeout(()=>review(rundeKarten(cardFilter),false),60)}}}
   $('#ownqs').onclick=async()=>{const v=$('#ownq').value.trim();if(!v)return;await addFrage({kurs:w.kurs,lesson:id,week:w.n,lessonTitle:l.title,text:'',frage:v,ctx:''});$('#ownq').value='';toast('Frage gespeichert')};
   const nb=$$('.newblk.unseen');if(nb.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;io.unobserve(el);el.classList.add('glow');setTimeout(()=>{S.seen=S.seen||{};S.seen[el.dataset.neu]=Date.now();save();const n=syncCards();if(n)toast(n===1?'1 neue Karteikarte':n+' neue Karteikarten')},2500)}}),{threshold:.35});nb.forEach(el=>io.observe(el));stops.push(()=>io.disconnect())}
   if(jump){const j=jump;jump=null;const norm=x=>String(x||'').replace(/[\u00A0\s]+/g,' ').toLowerCase(),t=norm(j.at);
@@ -800,7 +823,7 @@ function vCards(){
     h+=`<div class="stats"><div class="stat"><b style="color:${due.length?'var(--coral)':'inherit'}">${due.length}</b><span>heute fällig</span></div><div class="stat"><b>${known.length}</b><span>im Stapel</span></div><div class="stat"><b>${boxes.slice(5).reduce((x,y)=>x+y,0)}</b><span>sitzen fest (ab Stufe 5)</span></div></div>`;
     const COL=STC,mx=Math.max(...boxes,1);
     h+=`<div class="card" style="margin-top:14px"><div class="small mute" style="margin-bottom:8px">Lernstufen · tippe auf eine Säule</div><div style="display:flex;gap:4px;align-items:flex-end;height:96px">${boxes.map((b,i)=>`<button class="stg" data-s="${i}" style="flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><span class="small" style="font-weight:600;${b?'':'opacity:.4'}">${b}</span><span style="display:block;width:100%;height:${b?Math.max(8,b/mx*56):3}px;background:${COL[i]};border-radius:4px;${b?'':'opacity:.3'}"></span><span class="note" style="margin-top:4px">${i===0?'neu':i}</span></button>`).join('')}</div>
-      <details style="margin-top:10px"><summary class="small" style="color:var(--blue);cursor:pointer">Wie funktionieren die Stufen?</summary><p class="small mute" style="margin:8px 0 4px">Eine neue Karte kommt bei „Gewusst“ gleich auf Stufe 2, bei „Nochmal“ auf Stufe 1. Danach schiebt „Gewusst“ sie eine Stufe weiter und „Nochmal“ eine Stufe zurück (nie tiefer als Stufe 1). Je höher die Stufe, desto seltener kommt sie dran:</p><table class="t" style="font-size:14px">${GAP.map((g,i)=>`<tr><td>${i===0?'neu':'Stufe '+i}</td><td class="r">${i===0?'sofort':g===1?'nach 1 Tag':'nach '+g+' Tagen'}</td></tr>`).join('')}</table></details></div>`;
+      <details style="margin-top:10px"><summary class="small" style="color:var(--blue);cursor:pointer">Wie funktionieren die Stufen?</summary><p class="small mute" style="margin:8px 0 4px">Eine neue Karte kommt bei „Gewusst“ gleich auf Stufe 2, bei „Fast“ oder „Nicht gewusst“ auf Stufe 1. Danach schiebt „Gewusst“ sie eine Stufe weiter. „Fast“ zählt auf den Stufen 1–3 als weiter (mit etwas kürzerem Abstand), ab Stufe 4 bleibt die Karte und kommt nach 3 Tagen zur Kontrolle. „Nicht gewusst“ halbiert die Stufe (z. B. 7 → 3, eine neue Karte kommt auf Stufe 1), und die Karte kommt in der Runde gleich nochmal. Auf den Stufen 1–2 gibt es bei manchen Karten Antworten zur Auswahl, danach ruft man sie selbst ab. Je höher die Stufe, desto seltener kommt sie dran:</p><table class="t" style="font-size:14px">${GAP.map((g,i)=>`<tr><td>${i===0?'neu':'Stufe '+i}</td><td class="r">${i===0?'sofort':g===1?'nach 1 Tag':'nach '+g+' Tagen'}</td></tr>`).join('')}</table></details></div>`;
     h+=due.length?(due.length>RUNDE?`<button class="btn pri full" id="startRev" style="margin-top:16px">${RUNDE} Karten wiederholen</button><p class="note" style="text-align:center;margin:8px 0 0">von ${due.length} fälligen · in Runden zu ${RUNDE}, etwa ${Math.max(2,Math.round(RUNDE*12/60))} Minuten pro Runde</p>`:`<button class="btn pri full" id="startRev" style="margin-top:16px">${due.length} ${due.length===1?'Karte':'Karten'} wiederholen</button>`):`<div class="card" style="margin-top:16px;text-align:center"><p style="margin:4px 0">Für heute ist alles wiederholt. Morgen geht’s weiter.</p></div>`;
     h+=`<button class="btn full" id="browse" style="margin-top:10px">Übersicht aller Karten</button>`;
   }
@@ -828,9 +851,77 @@ function review(list,browse,resume){
   /* Rückgängig: vor jeder Bewertung wird der Stand gemerkt (Karte, Warteschlange, Zähler) */
   const snap=c=>st.hist.push({id:c.id,card:clone(S.cards[c.id]),q:st.q.slice(),right:st.right,res:Object.assign({},st.res),missed:!!c.missed});
   const undo=()=>{const h=st.hist.pop();if(!h)return;S.cards[h.id]=Object.assign(h.card,{t:Date.now()});st.q.length=0;st.q.push(...h.q);st.right=h.right;st.res=h.res;const c0=st.q.find(x=>x.id===h.id);if(c0)c0.missed=h.missed;session=st;save();toast('Letzte Bewertung zurückgenommen');draw(true)};
+  /* Bewertung: Gewusst / Fast / Nicht gewusst
+     Gewusst: neu → 2, sonst +1. Fast: neu → 1; Stufe 1–3 → +1 mit dem Abstand der alten Stufe; ab 4 bleibt sie, Kontrolle nach 3 Tagen.
+     Nicht gewusst: Stufe halbieren (neu → 1) und in dieser Runde gleich nochmal. */
+  const bewerte=(c,r)=>{const q=st.q;if(st.probe){st.res[c.id]=r;if(r==='ok')st.right++;toast(r==='ok'?'Gewusst (Probe)':r==='fast'?'Fast (Probe)':'Nicht gewusst (Probe)');q.shift();draw();return}snap(c);const s=S.cards[c.id];s.t=Date.now();const alt=s.b||0;
+    if(c.missed){if(r==='no'){save();toast('Kommt gleich nochmal');q.push(q.shift());draw();return}
+      st.res[c.id]='nach';const g=GAP[Math.max(1,s.b)];s.due=today()+g;save();toast(`Bleibt auf Stufe ${s.b} · wieder ${inDays(g)}`);q.shift();draw();return}
+    st.res[c.id]=r;let g;
+    if(r==='ok'){st.right++;s.b=alt?Math.min(MAXB,alt+1):2;g=GAP[s.b]}
+    else if(r==='fast'){if(!alt){s.b=1;g=GAP[1]}else if(alt<=3){s.b=alt+1;g=GAP[alt]}else{s.b=alt;g=3}}
+    else{s.b=Math.max(1,Math.floor(alt/2));s.due=today();save();toast(`Zurück auf Stufe ${s.b} · kommt gleich nochmal`);c.missed=true;q.push(q.shift());draw();return}
+    s.due=today()+g;save();toast(`Stufe ${s.b} · wieder ${inDays(g)}`);q.shift();draw()};
+  /* Beschriften: Stufe 0–2 Wörter zuordnen (Wort antippen, dann Kästchen), ab Stufe 3 Kästchen einzeln aufdecken (1× = gewusst, 2× = nicht gewusst) */
+  const beschriften=(c,stg,head,kopf)=>{const B=c.bild,F=B.felder,n=F.length,W=B.w,H=B.h,leicht=stg<=2;
+    const chips=c._chips||(c._chips=F.map((_,i)=>i).sort(()=>Math.random()-.5));
+    const lab=x=>x.replace(/\u00AD/g,'');
+    const zu=new Array(n).fill(-1),auf=new Array(n).fill(0);let sel=-1,fertig=false;
+    A.innerHTML=head+`<div class="lab"><div class="k">${kopf}</div><div class="x">${c.q}</div><div class="pic"><svg viewBox="0 0 ${W} ${H}">${B.svg}${F.map(f=>`<line x1="${f.x}" y1="${f.y}" x2="${f.bx}" y2="${f.by}" stroke="#141821" stroke-opacity=".75" stroke-width="3.4" stroke-linecap="round"/><line x1="${f.x}" y1="${f.y}" x2="${f.bx}" y2="${f.by}" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="${f.x}" cy="${f.y}" r="3.6" fill="#fff" stroke="#141821" stroke-width="1.6"/>`).join('')}</svg>${F.map((f,i)=>`<button class="bx" data-i="${i}" style="left:${(f.bx/W*100).toFixed(2)}%;top:${(f.by/H*100).toFixed(2)}%">${leicht?'':i+1}</button>`).join('')}</div>${leicht?`<div class="chips">${chips.map(i=>`<button data-c="${i}">${F[i].l}</button>`).join('')}</div>`:''}<p class="note" id="lnote">${leicht?'Tippe ein Wort an und dann das passende Kästchen.':'Sag dir jeden Namen im Kopf und tippe dann auf das Kästchen. Einmal tippen: gewusst, nochmal: nicht gewusst.'}</p></div><div id="rt"></div><button class="look" id="look" style="display:block;margin:12px auto 0">In der Lektion nachlesen ›</button></div>`;
+    if($('#undo'))$('#undo').onclick=undo;
+    $('#look').onclick=()=>{jump={at:c.at,back:'karten-weiter'};go(c.lesson.id)};
+    const bxs=$$('.lab .bx'),rt=$('#rt');
+    const ende=(k)=>{fertig=true;const r=k===n?'ok':k>=Math.ceil(n/2)?'fast':'no';$('#lnote').textContent=`${k} von ${n} gewusst – zählt als „${r==='ok'?'Gewusst':r==='fast'?'Fast':'Nicht gewusst'}“.`;rt.innerHTML=`<button class="btn pri full" id="wz">Weiter</button>`;$('#wz').onclick=()=>bewerte(c,r);sicht()};
+    if(leicht){
+      const zeig=()=>{bxs.forEach((b,i)=>{b.innerHTML=zu[i]>=0?F[zu[i]].l:'';b.classList.toggle('voll',zu[i]>=0)});$$('.lab .chips button').forEach(b=>{const ci=+b.dataset.c;b.classList.toggle('weg',zu.includes(ci));b.classList.toggle('sel',ci===sel)});
+        rt.innerHTML=zu.every(v=>v>=0)?`<button class="btn pri full" id="pr">Prüfen</button>`:'';if($('#pr'))$('#pr').onclick=()=>{let k=0;bxs.forEach((b,i)=>{const ok=zu[i]===i;if(ok)k++;b.classList.add(ok?'r':'f');if(!ok)b.innerHTML=`${F[zu[i]].l}<small>richtig: ${lab(F[i].l)}</small>`});$$('.lab .chips').forEach(x=>x.remove());ende(k)}};
+      $$('.lab .chips button').forEach(b=>b.onclick=()=>{if(fertig)return;const ci=+b.dataset.c;sel=sel===ci?-1:ci;zeig()});
+      bxs.forEach((b,i)=>b.onclick=()=>{if(fertig)return;if(zu[i]>=0){zu[i]=-1;zeig();return}if(sel<0)return;zu[i]=sel;sel=-1;zeig()});
+    }else{
+      bxs.forEach((b,i)=>b.onclick=()=>{if(fertig)return;auf[i]=auf[i]===1?2:1;b.innerHTML=F[i].l;b.classList.toggle('r',auf[i]===1);b.classList.toggle('f',auf[i]===2);
+        rt.innerHTML=auf.every(v=>v)?`<button class="btn pri full" id="lf">Fertig</button>`:'';if($('#lf'))$('#lf').onclick=()=>{bxs.forEach(x=>x.onclick=null);ende(auf.filter(v=>v===1).length)}});
+    }};
+  const sicht=()=>requestAnimationFrame(()=>{const b=$('#rt');if(b&&b.firstElementChild){const r=b.getBoundingClientRect();if(r.bottom>innerHeight-70)window.scrollBy({top:r.bottom-innerHeight+90,behavior:'smooth'})}});
+  const wertung=(k,n)=>k===n?'ok':k>=Math.ceil(n/2)?'fast':'no',wtext=r=>r==='ok'?'Gewusst':r==='fast'?'Fast':'Nicht gewusst';
+  const lookBtn=c=>{const b=$('#look');if(b)b.onclick=()=>{if(c._probe)return toast('Im Probelauf ohne Sprung');jump={at:c.at,back:'karten-weiter'};go(c.lesson.id)}};
+  /* Reihenfolge: Stufe 0–2 (oder offen:true, wenn die Frage die Schritte selbst nennt) Kärtchen der Reihe nach antippen; sonst Schritte im Kopf aufsagen und einzeln aufdecken */
+  const reihenfolge=(c,stg,head,kopf)=>{const T=c.schritte,n=T.length,leicht=stg<=2||c.offen;
+    const mix=c._mix||(c._mix=(()=>{let m;do{m=T.map((_,i)=>i).sort(()=>Math.random()-.5)}while(n>2&&m.every((v,i)=>v===i));return m})());
+    const nr={},auf=new Array(n).fill(0);let fertig=false;
+    /* Leicht: alle Schritte stehen fest in einer Liste; Antippen vergibt die nächste Nummer, nochmal Antippen nimmt sie weg – nichts verschiebt sich.
+       Schwer: nummerierte Plätze mit „?“, einzeln aufdecken. */
+    A.innerHTML=head+`<div class="lab"><div class="k">${kopf}</div><div class="x">${c.q}</div><ol class="rf${leicht?' rfl':''}" id="rf">${(leicht?mix:T.map((_,i)=>i)).map(ci=>`<li data-c="${ci}"><span class="nr">${leicht?'':ci+1}</span><span class="tx">${leicht?T[ci]:'?'}</span></li>`).join('')}</ol><p class="note" id="lnote">${leicht?'Tippe die Schritte in der richtigen Reihenfolge an – sie bekommen Nummern. Nochmal tippen nimmt die Nummer weg.':'Sag dir die Schritte im Kopf auf und decke sie dann einzeln auf. Einmal tippen: gewusst, nochmal: nicht gewusst.'}</p></div><div id="rt"></div><button class="look" id="look" style="display:block;margin:12px auto 0">In der Lektion nachlesen ›</button></div>`;
+    if($('#undo'))$('#undo').onclick=undo;lookBtn(c);
+    const li=$$('#rf li'),rt=$('#rt');
+    const ende=k=>{fertig=true;const r=wertung(k,n);$('#lnote').textContent=`${k} von ${n} an der richtigen Stelle – zählt als „${wtext(r)}“.`;rt.innerHTML=`<button class="btn pri full" id="wz">Weiter</button>`;$('#wz').onclick=()=>bewerte(c,r);sicht()};
+    if(leicht){
+      const zeig=()=>{li.forEach(e=>{const ci=+e.dataset.c;$('.nr',e).textContent=nr[ci]||'';e.classList.toggle('voll',!!nr[ci])});
+        const alle=Object.keys(nr).length===n;rt.innerHTML=alle?`<button class="btn pri full" id="pr">Prüfen</button>`:'';
+        if(alle){sicht();$('#pr').onclick=()=>{let k=0;li.forEach(e=>{const ci=+e.dataset.c,ok=nr[ci]===ci+1;if(ok)k++;e.classList.add(ok?'r':'f');if(!ok)$('.tx',e).innerHTML=`${T[ci]}<small>richtig: Platz ${ci+1}</small>`});ende(k)}}};
+      li.forEach(e=>e.onclick=()=>{if(fertig)return;const ci=+e.dataset.c;if(nr[ci]){const w=nr[ci];delete nr[ci];Object.keys(nr).forEach(x=>{if(nr[x]>w)nr[x]--})}else nr[ci]=Object.keys(nr).length+1;zeig()});
+    }else{
+      li.forEach((e,i)=>e.onclick=()=>{if(fertig)return;auf[i]=auf[i]===1?2:1;$('.tx',e).textContent=T[i];e.classList.add('voll');e.classList.toggle('r',auf[i]===1);e.classList.toggle('f',auf[i]===2);
+        rt.innerHTML=auf.every(v=>v)?`<button class="btn pri full" id="lf">Fertig</button>`:'';if($('#lf')){sicht();$('#lf').onclick=()=>ende(auf.filter(v=>v===1).length)}});
+    }};
+  /* Zeitstrahl: Jahr schätzen. tol:[genau, grob]. Stufe 0–3: bis „grob“ daneben = Gewusst, bis 2×grob = Fast. Ab Stufe 4: bis „genau“ = Gewusst, bis „grob“ = Fast. */
+  const zeitstrahl=(c,stg,head,kopf)=>{const von=c.von,bis=c.bis,J=c.jahr,tol=c.tol||[2,10],spanne=bis-von;
+    const step=[10,20,25,50,100,200,250,500,1000,2000,5000].find(x=>spanne/x<=7)||10000;let y=null,fertig=false;
+    const pos=v=>((v-von)/spanne*100).toFixed(2),fj=v=>v<0?(-v)+' v. Chr.':String(v),fk=v=>v<0?(-v)+' v.':String(v);
+    const ticks=[];for(let t=Math.ceil(von/step)*step;t<=bis;t+=step)ticks.push(t);
+    A.innerHTML=head+`<div class="lab"><div class="k">${kopf}</div><div class="x">${c.q}</div><div class="zs" id="zs"><div class="zl"></div>${ticks.map(t=>`<i style="left:${pos(t)}%"></i><b style="left:${pos(t)}%">${fk(t)}</b>`).join('')}<div class="zm" id="zm" hidden></div><div class="zr" id="zr" hidden></div></div><div class="zj"><button class="btn" id="zm1" aria-label="ein Jahr früher">−</button><span id="zy">Tippe auf den Zeitstrahl</span><button class="btn" id="zp1" aria-label="ein Jahr später">+</button></div><p class="note" id="lnote">${stg>=4?`Ab Stufe 4 zählt es genauer: bis ${tol[0]} Jahre daneben ist gewusst.`:`Ungefähr reicht: bis ${tol[1]} Jahre daneben ist gewusst.`}</p></div><div id="rt"></div><button class="look" id="look" style="display:block;margin:12px auto 0">In der Lektion nachlesen ›</button></div>`;
+    if($('#undo'))$('#undo').onclick=undo;lookBtn(c);
+    const zs=$('#zs'),zm=$('#zm'),rt=$('#rt');
+    const setz=v=>{y=Math.max(von,Math.min(bis,Math.round(v)));zm.hidden=false;zm.style.left=pos(y)+'%';$('#zy').textContent=fj(y);rt.innerHTML=`<button class="btn pri full" id="pr">Prüfen</button>`;$('#pr').onclick=pruef};
+    const pruef=()=>{if(fertig||y==null)return;fertig=true;const d=Math.abs(y-J),r=stg>=4?(d<=tol[0]?'ok':d<=tol[1]?'fast':'no'):(d<=tol[1]?'ok':d<=2*tol[1]?'fast':'no');
+      const zr=$('#zr');zr.hidden=false;zr.style.left=pos(J)+'%';zr.textContent=fj(J);zm.classList.add(r==='ok'?'r':r==='fast'?'g':'f');
+      $('#lnote').innerHTML=`Richtig: <b>${fj(J)}</b> · ${d===0?'genau getroffen!':d+(d===1?' Jahr':' Jahre')+' daneben'} – zählt als „${wtext(r)}“.${c.a?`<br>${c.a}`:''}`;rt.innerHTML=`<button class="btn pri full" id="wz">Weiter</button>`;$('#wz').onclick=()=>bewerte(c,r);sicht()};
+    zs.onclick=e=>{if(fertig)return;const b=zs.getBoundingClientRect();setz(von+(e.clientX-b.left)/b.width*spanne)};
+    $('#zm1').onclick=()=>{if(!fertig&&y!=null)setz(y-1)};$('#zp1').onclick=()=>{if(!fertig&&y!=null)setz(y+1)};
+  };
   const draw=flipped=>{
     const q=st.q,browse=st.browse;
     if(!q.length){session=null;
+      if(st.probe){A.innerHTML=top('Probelauf','karten')+`<div class="wrap"><div class="empty"><h2 style="color:var(--ink)">Probelauf fertig</h2><p>${st.right} von ${st.total} als „Gewusst“ bewertet – an deinem Fortschritt hat sich nichts geändert.</p><button class="btn pri" data-go="karten">Zurück</button></div></div>`;return}
       if(browse){A.innerHTML=top('Durchblättern','karten')+`<div class="wrap"><div class="empty"><svg viewBox="-60 -60 120 120">${planet('erde',30)}</svg><h2 style="color:var(--ink)">Fertig!</h2><p>${st.total} Karten angeschaut.</p><button class="btn pri" data-go="karten">Zurück</button></div></div>`;badge();return}
       const rest=dueCards(cardFilter).length,pc=st.total?st.right/st.total:0,R=46,U=2*Math.PI*R,lob=pc>=.9?'Stark!':pc>=.7?'Gut gemacht!':pc>=.5?'Runde geschafft!':'Runde geschafft – dranbleiben!';
       A.innerHTML=top('Wiederholen','karten',st.hist.length?`<button class="undo" id="undo" aria-label="Letzte Bewertung rückgängig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Rückgängig</button>`:'')+`<div class="wrap"><div class="rend">
@@ -844,15 +935,26 @@ function review(list,browse,resume){
       if($('#rnext'))$('#rnext').onclick=()=>review(rundeKarten(cardFilter),false);
       if($('#undo'))$('#undo').onclick=undo;
       badge();return}
-    const c=q[0];
-    A.innerHTML=top(browse?'Durchblättern':'Wiederholen','karten',`${!browse&&st.hist.length?'<button class="undo" id="undo" aria-label="Letzte Bewertung rückgängig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Rückgängig</button>':''}<span class="pr">${q.length} übrig</span>`)+`<div class="wrap">${browse?'':`<div class="rprog" aria-label="Fortschritt dieser Runde">${st.ids.map(id=>`<i class="${st.res[id]||''}"></i>`).join('')}</div>`}<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${multi()?esc((kursById(c.w.kurs)||{}).title||'')+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}</div><div class="x">${c.q}</div><div class="hint">Tippen zum Umdrehen</div></div><div class="face backf"><button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button><div class="k">Antwort</div><div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:`<div class="rate"><button class="btn no" id="no">Nochmal</button><button class="btn ok" id="ok">Gewusst</button></div>`}</div></div>`;
-    
+    const c=q[0],stg=c._stg!=null?c._stg:(S.cards[c.id]||{}).b||0;
+    const UNDO=!browse&&st.hist.length?'<button class="undo" id="undo" aria-label="Letzte Bewertung rückgängig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Rückgängig</button>':'';
+    const head=top(browse?'Durchblättern':'Wiederholen','karten',`${UNDO}<span class="pr">${q.length} übrig</span>`)+`<div class="wrap">${browse?'':`<div class="rprog" aria-label="Fortschritt dieser Runde">${st.ids.map(id=>`<i class="${st.res[id]||''}"></i>`).join('')}</div>`}`;
+    const kopf=`${multi()?esc((kursById(c.w.kurs)||{}).title||'')+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}${c._probe?` · Probe Stufe ${c._stg}`:''}`;
+    const RATE=`<div class="rate"><button class="btn no" id="no">Nicht gewusst</button><button class="btn fast" id="fa">Fast</button><button class="btn ok" id="ok">Gewusst</button></div>`;
+    if(c.typ==='beschriften'&&c.bild&&!browse){beschriften(c,stg,head,kopf);return}
+    if(c.typ==='reihenfolge'&&c.schritte&&!browse){reihenfolge(c,stg,head,kopf);return}
+    if(c.typ==='zeitstrahl'&&c.jahr!=null&&!browse){zeitstrahl(c,stg,head,kopf);return}
+    /* Auf den Stufen 0–2: Antworten zur Auswahl (wenn die Karte welche hat), danach selbst abrufen */
+    const wahl=!browse&&c.kurz&&c.wahl&&c.wahl.length&&stg<=2;
+    const opts=wahl?(c._opts=[c.kurz,...c.wahl].sort(()=>Math.random()-.5)):[];
+    A.innerHTML=head+`<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${kopf}</div><div class="x">${c.q}</div>${wahl?`<div class="wahl">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`:'<div class="hint">Tippen zum Umdrehen</div>'}</div><div class="face backf">${c._probe?'':'<button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button>'}<div class="k">Antwort</div>${c.svg?`<div class="kbild">${c.svg}</div>`:''}<div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:wahl?`<button class="btn pri full" id="wz">Weiter</button>`:RATE}</div></div>`;
     /* Höhe regelt das CSS-Raster (längere Seite gewinnt); lange Texte etwas kleiner */
     $$('#fc .x').forEach(x=>{if(x.textContent.length>150)x.style.fontSize='18px'});
     if($('#undo'))$('#undo').onclick=undo;
-    const fc=$('#fc');fc.onclick=()=>{fc.classList.toggle('flip');$('#rt').style.visibility='visible'};
+    const fc=$('#fc');let gew=null;
+    fc.onclick=()=>{if(wahl&&gew===null&&!fc.classList.contains('flip'))return;fc.classList.toggle('flip');$('#rt').style.visibility='visible'};
+    if(wahl)$$('.wahl button').forEach(bt=>bt.onclick=e=>{e.stopPropagation();if(gew!==null)return;gew=opts[+bt.dataset.i]===c.kurz;bt.classList.add(gew?'r':'f');if(!gew)$$('.wahl button').forEach(x=>{if(opts[+x.dataset.i]===c.kurz)x.classList.add('r')});setTimeout(()=>{fc.classList.add('flip');$('#rt').style.visibility='visible'},gew?450:1100)});
     $('#look').onclick=e=>{e.stopPropagation();jump={at:c.at,back:'karten-weiter'};go(c.lesson.id)};
-    $('#cmore').onclick=e=>{e.stopPropagation();const sh=document.createElement('div');sh.className='csheet';
+    if($('#cmore'))$('#cmore').onclick=e=>{e.stopPropagation();const sh=document.createElement('div');sh.className='csheet';
       sh.innerHTML=`<div class="card"><h3 style="margin:0 0 6px">Karte nicht interessant?</h3><p class="small mute" style="margin:0 0 10px">„${esc(c.q.replace(/<[^>]+>/g,''))}“</p><input id="cwhy" placeholder="Was stört dich? (optional, z. B. zu trivial)" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:var(--card2,#262b38);color:inherit;border:1px solid rgba(255,255,255,.15);font:inherit"><button class="btn pri full" id="cswap" style="margin-top:14px">Austauschen</button><p class="note" style="margin:6px 0 12px">Die Karte verschwindet sofort, beim nächsten Durchlauf kommt eine neue zur selben Lektion.</p><button class="btn full" id="cdel">Nur entfernen</button><button class="lnk" id="ccan" style="display:block;margin:16px auto 0">Abbrechen</button></div>`;
       document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=ev=>{if(ev.target===sh)close()};$('#ccan',sh).onclick=close;
       const act=async swap=>{const why=$('#cwhy',sh).value.trim();S.cards[c.id]=Object.assign({},S.cards[c.id],{x:swap?'tausch':'weg',t:Date.now()});save();close();
@@ -860,9 +962,9 @@ function review(list,browse,resume){
         st.total=Math.max(0,st.total-1);st.ids=st.ids.filter(x=>x!==c.id);st.hist=[];q.shift();toast(swap?'Karte wird ausgetauscht':'Karte entfernt');draw()};
       $('#cswap',sh).onclick=()=>act(true);$('#cdel',sh).onclick=()=>act(false)};
     if(browse)$('#nx').onclick=()=>{q.shift();draw()};
-    else{$('#ok').onclick=()=>{snap(c);const s=S.cards[c.id];s.t=Date.now();st.res[c.id]='ok';if(!c.missed){st.right++;s.b=s.b?Math.min(MAXB,s.b+1):2}const g=GAP[Math.max(1,s.b)];s.due=today()+g;save();toast(`Stufe ${s.b} · wieder ${inDays(g)}`);q.shift();draw()};
-      $('#no').onclick=()=>{snap(c);const s=S.cards[c.id];s.t=Date.now();st.res[c.id]='no';if(!s.b&&!c.missed){s.b=1;s.due=today()+GAP[1];save();toast(`Stufe 1 · wieder ${inDays(GAP[1])}`);q.shift();draw();return}if(!c.missed)s.b=Math.max(1,s.b-1);s.due=today();save();toast(`Zurück auf Stufe ${s.b} · kommt gleich nochmal`);c.missed=true;q.push(q.shift());draw()}}
-  };draw(!!resume);
+    else if(wahl)$('#wz').onclick=()=>{if(gew===null)return;bewerte(c,gew?'ok':'no')};
+    else{$('#ok').onclick=()=>bewerte(c,'ok');$('#fa').onclick=()=>bewerte(c,'fast');$('#no').onclick=()=>bewerte(c,'no')}
+  };draw(!!resume&&!resume.probe);
 }
 
 /* ================= Markieren ================= */
