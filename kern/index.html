@@ -141,7 +141,7 @@ input[type=number]{font-size:16px;background:var(--panel);color:var(--ink);borde
 .rate .fast{background:#f6d88f;color:#4a3610}
 .rate .ok{background:#a9e5c3;color:#173f2a}
 .wahl{display:grid;gap:8px;margin:4px 0 6px}.wahl button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;text-align:left;cursor:pointer}.wahl button.r{background:#a9e5c3;color:#173f2a;border-color:transparent}.wahl button.f{background:#f4a9a9;color:#4a1c1c;border-color:transparent}
-.fc .kbild{margin:2px auto 0;width:100%;max-width:340px}.fc .kbild svg{display:block;width:100%;height:auto;max-height:230px;margin:0 auto}
+.fq .kbild{margin:10px auto 4px;max-width:340px}.fq .kbild svg{display:block;width:100%;height:auto;max-height:230px;margin:0 auto}.ksteps{margin:8px 0 6px;padding-left:24px}.ksteps li{margin:3px 0}.ktag{flex:none;font-size:11px;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mute);white-space:nowrap;margin-top:2px}.fc .lab{background:none;border:0;padding:0!important}.fc .kbild{margin:2px auto 0;width:100%;max-width:340px}.fc .kbild svg{display:block;width:100%;height:auto;max-height:230px;margin:0 auto}
 .lab{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 14px 16px;margin:16px 0}.lab .k{font-size:13px;color:var(--mute);text-align:center}.lab .x{font-size:19px;font-weight:500;text-align:center;margin:6px 0 8px}.lab .pic{position:relative}.lab .pic svg{display:block;width:100%;height:auto}.lab .bx{position:absolute;transform:translate(-50%,-50%);width:27%;min-height:28px;padding:3px 4px;box-sizing:border-box;border-radius:9px;border:1.5px dashed rgba(255,255,255,.35);background:#232836;color:inherit;font:inherit;font-size:12px;line-height:1.15;cursor:pointer;hyphens:manual}.lab .bx.voll{border-style:solid;border-color:rgba(255,255,255,.5)}.lab .bx.r{background:#a9e5c3;color:#173f2a;border-color:transparent}.lab .bx.f{background:#f4a9a9;color:#4a1c1c;border-color:transparent}.lab .bx small{display:block;font-size:10.5px;opacity:.8}.lab .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.lab .chips button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13.5px;padding:7px 11px;border-radius:999px;cursor:pointer}.lab .chips button.sel{background:var(--sun);color:#2a2010;border-color:transparent}.lab .chips button.weg{visibility:hidden}.lab .note{text-align:center;margin:10px 0 0}
 .rf{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:6px}.rf li{display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:6px 10px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.28);cursor:pointer}.rf li.voll{border-style:solid;border-color:rgba(255,255,255,.4)}.rf li.r{background:#a9e5c3;color:#173f2a;border-color:transparent}.rf li.f{background:#f4a9a9;color:#4a1c1c;border-color:transparent}.rfl li .nr:empty{background:none;border:1.5px dashed rgba(255,255,255,.35)}.rf .nr{flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:12px;font-weight:600}.rf li.r .nr,.rf li.f .nr{background:rgba(0,0,0,.12)}.rf .tx small{display:block;font-size:12px;opacity:.8}.zs{position:relative;height:74px;margin:18px 8px 6px;cursor:pointer;touch-action:manipulation}.zs .zl{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}.zs i{position:absolute;top:24px;width:2px;height:16px;margin-left:-1px;background:rgba(255,255,255,.35)}.zs b{position:absolute;top:46px;transform:translateX(-50%);font-size:11px;font-weight:400;color:var(--mute)}.zs .zm,.zs .zr{position:absolute;top:8px;width:0;height:0}.zs .zm::before{content:'';position:absolute;left:-9px;top:0;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--sun);box-shadow:0 0 0 2px #141821}.zs .zm.r::before{background:#a9e5c3}.zs .zm.g::before{background:#f6d88f}.zs .zm.f::before{background:#f4a9a9}.zs .zr{top:36px;transform:translateX(-50%);width:auto;height:auto;font-size:12px;font-weight:600;color:#173f2a;background:#a9e5c3;border-radius:6px;padding:1px 5px;white-space:nowrap}.zj{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 0}.zj .btn{width:44px;padding:8px 0}.zj span{min-width:120px;text-align:center;font-size:18px;font-weight:600}.raten{border:1px solid rgba(243,201,107,.35);background:rgba(243,201,107,.07);border-radius:16px;padding:12px 14px;margin:14px 0}.raten h3{margin:0 0 4px}.raten .rq{margin:12px 0 0}.raten .rq p{margin:0 0 6px;font-weight:500}.raten .wahl button.sel{background:var(--sun);color:#2a2010;border-color:transparent}.raten .tip{font-size:14px;color:var(--mute);margin:6px 0 0}
 /* Lexikon */
@@ -274,7 +274,7 @@ function planet(k,r,opt={}){
 /* ================= Zustand & Speicherung ================= */
 const KEY='kosmos-v1';
 /* Speicherformat: S.v. Kennt dieser Kern ein neueres Format nicht, wird nur gelesen und nie geschrieben. */
-const KERN_VERSION='1.1.0';(window.App=window.App||{}).kernVersion=KERN_VERSION;
+const KERN_VERSION='1.2.0';(window.App=window.App||{}).kernVersion=KERN_VERSION;
 const KV=1;let readOnly=false;
 /* Format-Umstellungen: MIGR[n] hebt einen Stand von Format n auf n+1. Nur hinzufügen, nie ändern oder entfernen.
    Beispiel für später: MIGR[1]=s=>{s.einst=s.einst||{};return s}; dann KV=2. */
@@ -287,7 +287,7 @@ try{let l=JSON.parse(localStorage.getItem(KEY)||'null');if(l&&l.v){if(l.v>KV)rea
 let db=null, dbDoc=null, saveT=null, saving=false, pend=false;
 function summary(){const kurse={};App.courses.forEach(c=>{const ls=allLessons(c.id);kurse[c.id]={erledigt:ls.filter(x=>S.done[x.l.id]).length,verfuegbar:ls.length,wochenGeladen:weeksOf(c.id).map(w=>w.n)}});const k=kurse.kosmos||{erledigt:0,verfuegbar:0,wochenGeladen:[]};return{erledigt:k.erledigt,verfuegbar:k.verfuegbar,wochenGeladen:k.wochenGeladen,letzte:S.last,aktuellerKurs:S.kurs,kurse}}
 /* Fortschritt eines entfernten Kurses löschen (Kosmos hat keinen Präfix: seine IDs beginnen mit wN-) */
-function purgeCourse(T,cid){const pre=cid+'-',isK=cid==='kosmos';
+function purgeCourse(T,cid){const pre=cid+'-',isK=cid==='kosmos';if(T.uebung)delete T.uebung[cid];
   ['done','cards','quiz','seen'].forEach(f=>{const o=T[f]||{};Object.keys(o).forEach(k=>{if(isK?/^w\d+(-|$)/.test(k):k.startsWith(pre))delete o[k]})})}
 /* Zwei Stände zusammenführen statt überschreiben:
    - anderer Generationszähler (eingespielte Sicherung) → der höhere gilt ganz
@@ -301,6 +301,7 @@ function mergeS(a,b){
   keys.forEach(k=>{const x=nw[k],y=od[k];if(!x||!y||typeof x!=='object'||typeof y!=='object'||Array.isArray(x))return;
     if(k==='cards'){const o={};new Set([...Object.keys(x),...Object.keys(y)]).forEach(id=>{const p=x[id],q=y[id];o[id]=clone(!q?p:!p?q:((q.t||0)>(p.t||0)?q:p))});r.cards=o}
     else if(k==='quiz'){const o=Object.assign({},clone(y),clone(x));Object.keys(o).forEach(q=>{if(x[q]&&y[q])o[q].best=Math.max(x[q].best||0,y[q].best||0)});r.quiz=o}
+    else if(k==='uebung'){const o={};new Set([...Object.keys(x),...Object.keys(y)]).forEach(cid=>{const p=x[cid]||{},q=y[cid]||{},m={};new Set([...Object.keys(p),...Object.keys(q)]).forEach(key=>{const u=p[key],v=q[key];m[key]=clone(!v?u:!u?v:((v.t||0)>(u.t||0)?v:u))});o[cid]=m});r.uebung=o}
     else if(k==='done'){const o=Object.assign({},clone(y),clone(x));Object.keys(o).forEach(q=>{if(x[q]&&y[q])o[q]=Math.max(+x[q]||1,+y[q]||1)});r.done=o}
     else r[k]=Object.assign({},clone(y),clone(x))});
   Object.keys(r.entfernt||{}).forEach(cid=>purgeCourse(r,cid));
@@ -416,7 +417,7 @@ function allCards(k){return allLessons(k&&k!=='alle'?k:null).flatMap(({w,l})=>ca
 function dueCards(k){const t=today();return allCards(k).filter(c=>S.cards[c.id]&&S.cards[c.id].due<=t)}
 /* Wiederholen in Runden zu je 20 Karten: zuerst neue Karten (frisch aus der Lektion), danach aus jeder Stufe ein fairer Anteil
    (reihum, innerhalb einer Stufe die am längsten überfälligen zuerst), dieser Teil gemischt */
-const RUNDE=20;
+const RUNDE=10;
 function rundeKarten(k){const L=dueCards(k),neu=L.filter(c=>!S.cards[c.id].b).slice(0,RUNDE),G={};
   L.filter(c=>S.cards[c.id].b).forEach(c=>{(G[S.cards[c.id].b]=G[S.cards[c.id].b]||[]).push(c)});
   const st=Object.keys(G).sort((a,b)=>b-a).map(b=>G[b].sort((x,y)=>S.cards[x.id].due-S.cards[y.id].due));
@@ -436,6 +437,17 @@ let stops=[];
 function cleanup(){stops.forEach(f=>{try{f&&f()}catch(e){}});stops=[]}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
 App.go=go;
+/* Trainer-Kurse (seit Kern 1.2): Ein Kurs kann in seiner kurs.js App.trainer[<kurs>] = { titel, karte(), seite(el) } anlegen.
+   karte() liefert { lbl, nm, sub } für die Karte „Heute trainieren“ auf der Kursseite (oder null, solange es nichts zu üben gibt);
+   seite(el) baut das Training in el und gibt eine Aufräumfunktion zurück. Übungsdaten liegen synchronisiert in
+   S.uebung[<kurs>][<schlüssel>] = { …, t } und werden pro Schlüssel nach t zusammengeführt (App.uebung). */
+App.trainer=App.trainer||{};
+App.uebung={alle:k=>(S.uebung||{})[k]||{},get:(k,key)=>((S.uebung||{})[k]||{})[key]||null,
+  set:(k,key,v)=>{S.uebung=S.uebung||{};const o=S.uebung[k]=S.uebung[k]||{};o[key]=Object.assign({},v,{t:Date.now()});save();return o[key]},
+  erledigt:id=>!!(S.done||{})[id]};
+function vTraining(){const c=K(),tr=c&&App.trainer[c.id];if(!tr){go('start');return}
+  A.innerHTML=top(tr.titel||'Training','start')+'<div class="wrap"><div id="trn" style="margin-top:12px"></div></div>';
+  try{const f=tr.seite($('#trn'));if(typeof f==='function')stops.push(f)}catch(e){console.error(e);$('#trn').innerHTML='<div class="empty">Das Training konnte nicht geladen werden.</div>'}}
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
 /* Zu einem Element scrollen, sodass es oben unter der Kopfleiste steht; nach kurzer Zeit nachkorrigieren, falls sich das Layout noch verschoben hat */
 function scrollToEl(el,mark){if(!el)return;const top=()=>{const hd=$('.top');return el.getBoundingClientRect().top+window.scrollY-(hd?hd.offsetHeight:0)-14};
@@ -464,6 +476,7 @@ function render(){
   else if(h==='karten-weiter'){if(session)review(null,null,session);else vCards()}
   else if(h==='lexikon-weiter'){const r=lexBack;lexBack=null;lexNoScroll=true;vLex();if(r){window.scrollTo(0,r.bg||0);const c=kursById(r.cid),p=c&&(c.lexikon||[]).find(x=>x.name===r.name);if(p)sheet(p,c,r.top)}}
   else if(h==='lexikon')vLex();
+  else if(h==='training')vTraining();
   else if(m=h.match(/^woche-(\d+)$/))vWeek(+m[1]);
   else if(m=h.match(/^quiz-(\d+)$/))vQuiz(+m[1]);
   else if(lessonById(h))vLesson(h);
@@ -647,6 +660,8 @@ function vStart(){
   const TB=c.id!=='kosmos'&&App.titel[c.id];
   const hero=c.id==='kosmos'||TB?`<svg id="heroSvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>`:`<svg viewBox="-200 -130 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(${c.svg?'100 -40':'90 -10'})">${kIcon(c,c.svg?62:80)}</g></svg>`;
   let h=`<div class="wrap"><div class="hero">${hero}<button class="allk" data-go="kurse">‹ Alle Kurse</button><div class="ttl"><h1>${esc(c.title)}</h1><p>${esc(c.sub||'')}</p></div></div>`;
+  const tr=App.trainer[c.id];let tk=null;try{tk=tr&&tr.karte&&tr.karte()}catch(e){}
+  if(tk)h+=`<button class="card cont" data-go="training"><svg class="ic" viewBox="-30 -30 60 60">${tk.icon||kIcon(c,20)}</svg><div><div class="lbl">${esc(tk.lbl||'Heute trainieren')}</div><div class="nm">${esc(tk.nm||'Training')}</div><div class="small mute">${esc(tk.sub||'')}</div></div><span class="go">${ICON.go}</span></button>`;
   const pq=pendQuiz(c.id);
   if(pq)h+=quizCard(c,pq);
   else if(cur){h+=`<button class="card cont" data-go="${cur.l.id}"><svg class="ic" viewBox="-30 -30 60 60">${wIcon(cur.w,20)}</svg><div><div class="lbl">${upd?'Neu ergänzt':cur.l.neu&&!S.done[cur.l.id]?'Neue Lektion':done?'Weiter geht’s':'Los geht’s'} · Woche ${cur.w.n}</div><div class="nm">${esc(cur.l.title)}</div><div class="small mute">${cur.l.min} Minuten</div></div><span class="go">${ICON.go}</span></button>`}
@@ -834,6 +849,13 @@ function vCards(){
   $$('.stg').forEach(b=>b.onclick=()=>{listStage=+b.dataset.s;go('karten-liste')});
 }
 let session=null,listStage='alle';
+/* Karten in Übersicht und Durchblättern so zeigen, wie sie sind: Bild, beschriftetes Bild, Reihenfolge, Auswahl */
+const kartTyp=c=>c.typ==='beschriften'?'Beschriften':c.typ==='reihenfolge'?'Reihenfolge':c.typ==='zeitstrahl'?'Zeitstrahl':c.svg?'Bild':c.kurz&&c.wahl&&c.wahl.length?'Auswahl':'';
+const kartBild=c=>{
+  if(c.typ==='beschriften'&&c.bild){const B=c.bild,F=B.felder||[];return `<div class="lab" style="margin:10px 0 4px;padding:8px"><div class="pic"><svg viewBox="0 0 ${B.w} ${B.h}">${B.svg}${F.map(f=>`<line x1="${f.x}" y1="${f.y}" x2="${f.bx}" y2="${f.by}" stroke="#141821" stroke-opacity=".75" stroke-width="3.4" stroke-linecap="round"/><line x1="${f.x}" y1="${f.y}" x2="${f.bx}" y2="${f.by}" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="${f.x}" cy="${f.y}" r="3.6" fill="#fff" stroke="#141821" stroke-width="1.6"/>`).join('')}</svg>${F.map(f=>`<span class="bx voll" style="left:${(f.bx/B.w*100).toFixed(2)}%;top:${(f.by/B.h*100).toFixed(2)}%;cursor:default;display:flex;align-items:center;justify-content:center;text-align:center">${f.l}</span>`).join('')}</div></div>`}
+  if(c.typ==='reihenfolge'&&c.schritte)return `<ol class="ksteps">${c.schritte.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(c.svg)return `<div class="kbild">${c.svg}</div>`;
+  return ''};
 function vCardList(){
   const t=today(),known=allCards(cardFilter).filter(c=>S.cards[c.id]);
   const sel=listStage==='alle'?known:known.filter(c=>Math.min(MAXB,S.cards[c.id].b)===listStage);
@@ -841,9 +863,11 @@ function vCardList(){
   if(!sel.length)h+=`<div class="empty"><p>Keine Karten in dieser Auswahl.</p></div>`;
   else{h+=`<button class="btn pri full" id="flip" style="margin:6px 0 14px">${sel.length} ${sel.length===1?'Karte':'Karten'} durchblättern</button>`;
     let last='';sel.forEach(c=>{const g=`${multi()?esc((kursById(c.w.kurs)||{}).title)+' · ':''}Woche ${c.w.n} · ${esc(c.lesson.title)}`;if(g!==last){h+=`<h3 style="margin:18px 0 8px;font-size:15px;color:var(--mute)">${g}</h3>`;last=g}
-      const st=S.cards[c.id],d=st.due-t;h+=`<details class="fq" style="padding:12px 14px"><summary style="cursor:pointer;list-style:none;display:flex;gap:10px;align-items:flex-start"><span style="flex:1">${c.q}</span>${stPill(st.b)}</summary><p style="margin:10px 0 4px;color:var(--sun)">${c.a}</p><p class="note" style="margin:0">Fällig ${d<=0?'heute':inDays(d)}</p></details>`})}
+      const st=S.cards[c.id],d=st.due-t,ty=kartTyp(c);h+=`<details class="fq" data-cid="${esc(c.id)}" style="padding:12px 14px"><summary style="cursor:pointer;list-style:none;display:flex;gap:10px;align-items:flex-start"><span style="flex:1">${c.q}</span>${ty?`<span class="ktag">${ty}</span>`:''}${stPill(st.b)}</summary><div class="kz"></div><p style="margin:10px 0 4px;color:var(--sun)">${c.a}</p>${c.kurz&&c.wahl&&c.wahl.length?`<p class="note" style="margin:0 0 4px">Zur Auswahl: <b>${c.kurz}</b> · ${c.wahl.join(' · ')}</p>`:''}<p class="note" style="margin:0">Fällig ${d<=0?'heute':inDays(d)}</p></details>`})}
   h+=`</div>`;A.innerHTML=h;
   $$('.ls1').forEach(b=>b.onclick=()=>{listStage=b.dataset.s==='alle'?'alle':+b.dataset.s;vCardList()});
+  const byId={};sel.forEach(c=>byId[c.id]=c);
+  $$('details.fq[data-cid]').forEach(d=>d.addEventListener('toggle',()=>{const z=d.querySelector('.kz');if(d.open&&z&&!z.innerHTML){const c=byId[d.dataset.cid];if(c)z.innerHTML=kartBild(c)}}));
   if($('#flip'))$('#flip').onclick=()=>review(sel,true);
 }
 function review(list,browse,resume){
@@ -946,7 +970,7 @@ function review(list,browse,resume){
     /* Auf den Stufen 0–2: Antworten zur Auswahl (wenn die Karte welche hat), danach selbst abrufen */
     const wahl=!browse&&c.kurz&&c.wahl&&c.wahl.length&&stg<=2;
     const opts=wahl?(c._opts=[c.kurz,...c.wahl].sort(()=>Math.random()-.5)):[];
-    A.innerHTML=head+`<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${kopf}</div><div class="x">${c.q}</div>${wahl?`<div class="wahl">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`:'<div class="hint">Tippen zum Umdrehen</div>'}</div><div class="face backf">${c._probe?'':'<button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button>'}<div class="k">Antwort</div>${c.svg?`<div class="kbild">${c.svg}</div>`:''}<div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:wahl?`<button class="btn pri full" id="wz">Weiter</button>`:RATE}</div></div>`;
+    A.innerHTML=head+`<div class="fc${flipped?' flip':''}" id="fc"><div class="in"><div class="face front"><div class="k">${kopf}</div><div class="x">${c.q}</div>${wahl?`<div class="wahl">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`:'<div class="hint">Tippen zum Umdrehen</div>'}</div><div class="face backf">${c._probe?'':'<button class="cmore" id="cmore" aria-label="Karte entfernen oder austauschen">⋯</button>'}<div class="k">Antwort</div>${kartBild(c)}<div class="x">${c.a}</div><button class="look" id="look">In der Lektion nachlesen ›</button></div></div></div><div id="rt" style="visibility:${flipped?'visible':'hidden'}">${browse?`<button class="btn pri full" id="nx">Nächste Karte</button>`:wahl?`<button class="btn pri full" id="wz">Weiter</button>`:RATE}</div></div>`;
     /* Höhe regelt das CSS-Raster (längere Seite gewinnt); lange Texte etwas kleiner */
     $$('#fc .x').forEach(x=>{if(x.textContent.length>150)x.style.fontSize='18px'});
     if($('#undo'))$('#undo').onclick=undo;

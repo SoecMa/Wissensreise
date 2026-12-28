@@ -148,6 +148,14 @@ Wenn eine Frage zu groß für eine Ergänzung ist und eher einen eigenen Kurs ve
    - `verlauf` unverändert übernehmen und `wunsch` leeren.
 5. Kursumfang später erweitern: Wünscht sich der Nutzer per Frage mehr zu einem Kurs, hinten neue Wochen an `weeks` anhängen. Nie Wochen entfernen.
 
+## Kursarten: Wissen, Mischung, Trainer (seit Kern 1.2)
+Jeder Kursvorschlag legt fest, welche Art der Kurs ist, und nennt sie in den Zuschnitten (`art: 'wissen' | 'misch' | 'trainer'`):
+- **Wissenskurs** (Kosmos, Klima, Geschichte …): Lektionen mit Text, Schaubildern, Karten und Quiz wie bisher.
+- **Mischkurs** (Morse): Lektionen erklären Hintergrund, Technik und Geschichte; die eigentliche Übung läuft über „Heute trainieren“. Trainer in den Lektionen bleiben kurz zum Ausprobieren und verweisen auf das tägliche Training.
+- **Reiner Trainer** (z. B. Zehnfingerschreiben, Kopfrechnen): höchstens eine kurze Einführungswoche, danach nur Training. Keine künstlichen Wissenslektionen.
+
+**Technik:** Ein Trainer-Kurs legt in seiner `kurs.js` `App.trainer[<kurs-id>] = { titel, karte(), seite(el) }` an. `karte()` liefert `{ lbl, nm, sub, icon? }` für die Karte „Heute trainieren“ oben auf der Kursseite oder `null`, solange es noch nichts zu üben gibt; `seite(el)` baut das Training (Route `#training`) und gibt eine Aufräumfunktion zurück (Ton stoppen, Zeitgeber löschen). Übungsdaten **nie** im Gerätespeicher ablegen, sondern über `App.uebung.get/set/alle(<kurs-id>, <schlüssel>)` – sie werden mit dem Fortschritt synchronisiert und pro Schlüssel nach Zeitstempel zusammengeführt (also kleine Schlüssel wie `z:K` pro Zeichen und `tag:JJJJ-MM-TT` pro Tag statt eines großen Objekts). `App.uebung.erledigt(<lektions-id>)` sagt, ob eine Lektion abgeschlossen ist. Gute Trainer: etwa 5 Minuten pro Einheit, Schwaches kommt öfter, Neues erst ab sicherer Beherrschung (z. B. 90 %), Fortschritt über die Tage sichtbar. Vorbild: `content/kern/beispiele/morse/kurs.js`.
+
 ## Aufbau einer Woche
 
 - Datei `content/woche-NN.js` (zweistellig), Aufbau genau wie `content/woche-01.js`: `App.addWeek({ n, planet, intro, lessons, quiz, merkzettel })`.

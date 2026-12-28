@@ -209,12 +209,12 @@ App.widget('morse-w1-drill', (el, p) => {
     s += `<line x1="288" x2="288" y1="4" y2="22" stroke="${C.mint}" stroke-width="1.5"/>` + lab(288, 33, '90 %', { s: 10.5, c: C.mint }) + lab(0, 33, n ? `Letzte ${n}: ${pct(okq)}` : 'Trefferquote der letzten 20', { a: 'start', s: 10.5, c: C.mute });
     q('bar').innerHTML = s;
     q('cnt').textContent = sess.length ? sess.length + ' gehört' : '';
-    q('per').innerHTML = set.map(c => { const v = M.quote(c); return `${c}: ${v == null ? '–' : pct(v)}`; }).join(' · ') + ' <span style="opacity:.7">(gespeichert auf diesem Gerät)</span>';
+    q('per').innerHTML = set.map(c => { const v = M.quote(c); return `${c}: ${v == null ? '–' : pct(v)}`; }).join(' · ') + ' <span style="opacity:.7">(zählt auch für „Heute trainieren“)</span>';
     if (n >= 20 && okq >= .9) q('st').innerHTML = `<span style="color:${C.ok}">Geschafft: über 90 %!</span>`; };
   const enable = on => el.querySelectorAll('[data-a]').forEach(b => { b.disabled = !on; });
   const next = () => { if (!run) return; ch = M.pick(set, last); last = ch; busy = true; enable(false); q('fb').innerHTML = '<span style="color:' + C.sun + '">♪ hör zu …</span>';
     M.play(ch, {}, stopped => { if (stopped && !run) return; busy = false; enable(true); q('fb').textContent = 'Welches Zeichen war das?'; }); };
-  const answer = a => { if (!run || busy || !ch) return; const ok = a === ch; M.rec(ch, ok); sess.push(ok ? 1 : 0); enable(false);
+  const answer = a => { if (!run || busy || !ch) return; const ok = a === ch; M.rec(ch, ok); if (!ok && M.verwechselt) M.verwechselt(ch, a); sess.push(ok ? 1 : 0); enable(false);
     q('fb').innerHTML = ok ? `<span style="color:${C.ok}">✓ ${ch}</span> <span class="mute">${M.sound(ch)}</span>` : `<span style="color:${C.bad}">✗ Das war ${ch}</span> <span class="mute">(${M.sound(ch)}), nicht ${a}</span>`;
     bar(); const c = ch; ch = null;
     if (!ok) { tm = setTimeout(() => { M.play(c, {}, () => { tm = setTimeout(next, 700); }); }, 500); } else tm = setTimeout(next, 650); };
@@ -229,7 +229,7 @@ App.widget('morse-w1-drill', (el, p) => {
 
 /* ---------- Widget: Verwechsler – ähnliche Zeichen nebeneinander ---------- */
 App.widget('morse-w1-paare', el => {
-  const PAIRS = [['K', 'R', 'genau umgekehrt'], ['S', 'U', 'nur das Ende ist anders'], ['A', 'R', 'R hat ein dit mehr'], ['M', 'K', 'gleicher Anfang, K ist länger']];
+  const PAIRS = [['K', 'R', 'genau umgekehrt'], ['S', 'U', 'nur das Ende ist anders'], ['A', 'R', 'R hat ein dit mehr'], ['M', 'K', 'gleicher Anfang, K ist länger'], ['U', 'R', 'Strich am Ende oder in der Mitte']];
   let pi = 0, round = 0, okN = 0, target = null, busy = false, tm = null;
   el.innerHTML = seg(PAIRS.map(p => p[0] + ' / ' + p[1]), 0) + `<svg viewBox="0 0 360 120" ${SVGW} role="img" aria-label="Zwei ähnliche Morsezeichen übereinander"><g class="z"></g></svg>
     <div class="card" style="padding:14px;margin-top:6px"><b>Welches von beiden?</b> <span class="small mute" data-k="sc"></span>
@@ -335,14 +335,14 @@ App.addWeek({
       { t: 'morsecode.world: Morse Code Timing', u: 'https://morsecode.world/international/timing/' }
     ],
     cards: [
-      { q: 'Wie lang ist ein Strich im Vergleich zu einem Punkt?', a: 'Drei Punkte (drei Einheiten) lang.', at: 'Strich ist drei Punkte lang' },
-      { q: 'Wie lang sind die drei Pausenarten im Morsecode?', a: 'Im Zeichen 1, zwischen Zeichen 3, zwischen Wörtern 7 Einheiten.', at: 'sieben Einheiten' },
-      { q: 'Was legt die Norm fest – die Dauer oder das Verhältnis?', a: 'Nur das Verhältnis. Wie lang eine Einheit ist, bestimmt das Tempo.', at: 'Verhältnis' },
-      { q: 'Wie spricht man K als Klang?', a: 'dah-di-dah', at: 'dah-di-dah' },
-      { q: 'Warum soll man Morsezeichen als Klang und nicht als Bild lernen?', a: 'Weil man Klänge direkt erkennt; ein Bild aus Punkten und Strichen muss man erst übersetzen – das ist bei schnellem Tempo zu langsam.', at: 'im Kopf erst übersetzen' },
-      { q: 'Warum ist das E nur ein einziger Punkt?', a: 'Häufige Buchstaben bekamen kurze Zeichen, damit das Senden schnell geht; E ist im Englischen der häufigste.', at: 'E ist ein einziger Punkt' },
+      { q: 'Wie lang ist ein Strich im Vergleich zu einem Punkt?', kurz: 'Drei Punkte lang', wahl: ['Zwei Punkte lang', 'Fünf Punkte lang'], a: 'Drei Punkte (drei Einheiten) lang.', svg: App.morseBild.zeit('A', { marks: 'elemente', legende: 'Punkt = 1 · Strich = 3 Einheiten' }), at: 'Strich ist drei Punkte lang' },
+      { q: 'Wie lang sind die drei Pausenarten im Morsecode?', kurz: '1 · 3 · 7 Einheiten', wahl: ['1 · 2 · 3 Einheiten', '1 · 5 · 10 Einheiten'], a: 'Im Zeichen 1, zwischen Zeichen 3, zwischen Wörtern 7 Einheiten.', svg: App.morseBild.zeit('AM ARM', { legende: 'zwischen Zeichen 3 · Wörtern 7' }), at: 'sieben Einheiten' },
+      { q: 'Was legt die Norm fest – die Dauer oder das Verhältnis?', a: 'Nur das Verhältnis. Wie lang eine Einheit ist, bestimmt das Tempo.', kurz: 'Nur das Verhältnis der Längen', wahl: ['Nur die Dauer in Millisekunden', 'Dauer und Verhältnis zugleich'], at: 'Verhältnis' },
+      { q: 'Wie spricht man K als Klang?', kurz: 'dah-di-dah', wahl: ['di-dah-dit', 'dah-dah'], a: 'dah-di-dah', svg: App.morseBild.zeit('K', { marks: 'silben' }), at: 'dah-di-dah' },
+      { q: 'Warum soll man Morsezeichen als Klang und nicht als Bild lernen?', kurz: 'Klänge erkennt man direkt, ohne Übersetzen', wahl: ['Weil das Hören leiser und unauffälliger ist', 'Weil man so die Taste nicht mehr braucht'], a: 'Weil man Klänge direkt erkennt; ein Bild aus Punkten und Strichen muss man erst übersetzen – das ist bei schnellem Tempo zu langsam.', at: 'im Kopf erst übersetzen' },
+      { q: 'Warum ist das E nur ein einziger Punkt?', kurz: 'Häufige Buchstaben bekamen kurze Zeichen', wahl: ['E war der erste Buchstabe des ersten Telegramms', 'Vokale bekamen grundsätzlich die kürzesten Zeichen'], a: 'Häufige Buchstaben bekamen kurze Zeichen, damit das Senden schnell geht; E ist im Englischen der häufigste.', at: 'E ist ein einziger Punkt' },
       { q: 'Was änderte Gerke 1848 am Code?', a: 'Er vereinfachte ihn: keine verschieden langen Pausen mehr innerhalb der Zeichen, im Wesentlichen zwei Tonlängen – Grundlage des internationalen Codes.', at: 'Friedrich Clemens Gerke' },
-      { q: 'Welche Nachricht lief am 24. Mai 1844 von Washington nach Baltimore?', a: '„What hath God wrought“ – „Was hat Gott gewirkt“.', at: 'What hath God wrought' }
+      { q: 'Welche Nachricht lief am 24. Mai 1844 von Washington nach Baltimore?', kurz: '„What hath God wrought“', wahl: ['„SOS“', '„Mr. Watson, come here“'], a: '„What hath God wrought“ – „Was hat Gott gewirkt“.', at: 'What hath God wrought' }
     ],
     quiz: [
       { q: 'Wie lang ist die Pause zwischen zwei Wörtern?', o: ['3 Einheiten', '5 Einheiten', '7 Einheiten', '10 Einheiten'], a: 2, e: 'Sieben Einheiten; zwischen Zeichen sind es drei.' },
@@ -375,14 +375,14 @@ App.addWeek({
       { t: 'Wikipedia (en): Words per minute', u: 'https://en.wikipedia.org/wiki/Words_per_minute' }
     ],
     cards: [
-      { q: 'Warum misst man das Morsetempo am Wort PARIS?', a: 'Wörter sind verschieden lang; PARIS samt Wortpause ist genau 50 Einheiten lang und dient als Normwort.', at: '50 Einheiten' },
-      { q: 'Wie lang ist ein Punkt bei 20 WpM?', a: '60 ms (1200 ms ÷ 20). Ein Strich dauert 180 ms.', at: '60 ms' },
-      { q: 'Wie viele Buchstaben pro Minute sind 12 WpM etwa?', a: 'Rund 60 – ein Wort hat im Mittel fünf Buchstaben.', at: 'Buchstaben pro Minute' },
-      { q: 'Welches Tempo verlangte die deutsche Amateurfunkprüfung bis 2003?', a: '12 WpM, also 60 Buchstaben pro Minute.', at: '12 WpM' },
-      { q: 'Was macht die Farnsworth-Methode anders?', a: 'Die Zeichen kommen im vollen Tempo, nur die Pausen zwischen Zeichen und Wörtern werden gedehnt.', at: 'Pausen zwischen den Zeichen und Wörtern' },
+      { q: 'Warum misst man das Morsetempo am Wort PARIS?', a: 'Wörter sind verschieden lang; PARIS samt Wortpause ist genau 50 Einheiten lang und dient als Normwort.', svg: App.morseBild.zeit('PARIS', { wortpause: true, summe: '50 Einheiten mit Wortpause' }), at: '50 Einheiten' },
+      { q: 'Wie lang ist ein Punkt bei 20 WpM?', kurz: '60 ms', wahl: ['20 ms', '200 ms'], a: '60 ms (1200 ms ÷ 20). Ein Strich dauert 180 ms.', at: '60 ms' },
+      { q: 'Wie viele Buchstaben pro Minute sind 12 WpM etwa?', kurz: 'Rund 60', wahl: ['Rund 12', 'Rund 120'], a: 'Rund 60 – ein Wort hat im Mittel fünf Buchstaben.', at: 'Buchstaben pro Minute' },
+      { q: 'Welches Tempo verlangte die deutsche Amateurfunkprüfung bis 2003?', kurz: '12 WpM', wahl: ['5 WpM', '25 WpM'], a: '12 WpM, also 60 Buchstaben pro Minute.', at: '12 WpM' },
+      { q: 'Was macht die Farnsworth-Methode anders?', kurz: 'Zeichen im vollen Tempo, nur die Pausen werden gedehnt', wahl: ['Alles wird gleichmäßig langsamer gespielt', 'Die Zeichen werden gedehnt, die Pausen bleiben'], a: 'Die Zeichen kommen im vollen Tempo, nur die Pausen zwischen Zeichen und Wörtern werden gedehnt.', at: 'Pausen zwischen den Zeichen und Wörtern' },
       { q: 'Was bedeutet „Zeichen 20 WpM, effektiv 12 WpM“?', a: 'Jedes Zeichen klingt wie bei 20 WpM, durch längere Pausen kommt man insgesamt auf 12 Wörter pro Minute.', at: 'effektiv 12 WpM' },
-      { q: 'Warum muss man bei Farnsworth die Pausen so stark dehnen?', a: 'Nur 19 der 50 Einheiten von PARIS sind Pausen zwischen Zeichen und Wörtern – allein sie müssen die ganze Verlangsamung tragen.', at: '19 Einheiten' },
-      { q: 'Wozu dient das Normwort CODEX?', a: 'Ein zweites übliches Maß mit 60 Einheiten; es passt besser zu zufälligen Zeichengruppen und ergibt etwas niedrigere Zahlen.', at: 'CODEX' },
+      { q: 'Warum muss man bei Farnsworth die Pausen so stark dehnen?', a: 'Nur 19 der 50 Einheiten von PARIS sind Pausen zwischen Zeichen und Wörtern – allein sie müssen die ganze Verlangsamung tragen.', svg: App.morseBild.zeit('PARIS', { wortpause: true, hl: 'pausen', summe: '50 Einheiten', legende: 'markiert: 19 Einheiten Pause' }), at: '19 Einheiten' },
+      { q: 'Wozu dient das Normwort CODEX?', a: 'Ein zweites übliches Maß mit 60 Einheiten; es passt besser zu zufälligen Zeichengruppen und ergibt etwas niedrigere Zahlen.', kurz: 'Zweites Bezugswort, 60 Einheiten – passend für Zufallsgruppen', wahl: ['Zweites Bezugswort, 40 Einheiten – passend für Klartext', 'Prüfwort, mit dem man die Tonhöhe einstellt'], at: 'CODEX' },
       { q: 'Warum dehnt man beim Lernen die Pausen zwischen den Zeichen, statt die Zeichen selbst langsamer zu spielen?', a: 'Langsam gespielte Zeichen zerfallen in einzelne Töne, die man abzählt. Mit Farnsworth bleibt jedes Zeichen ein schneller Klang, den das Ohr als Ganzes lernt – die längere Pause gibt nur Zeit, ihn zu erkennen, bevor das nächste Zeichen kommt.', at: 'Zeit, das gehörte Zeichen einzuordnen' }
     ],
     quiz: [
@@ -419,14 +419,14 @@ App.addWeek({
       { t: 'Wikipedia (en): Morse code (Lernmethoden)', u: 'https://en.wikipedia.org/wiki/Morse_code' }
     ],
     cards: [
-      { q: 'Warum führt langsames Lernen mit Zählen in eine Falle?', a: 'Wird es schneller, funktioniert das Zählen nicht mehr – man muss neu lernen und bleibt oft lange bei einem Tempo stecken.', at: 'Zählen nicht mehr' },
-      { q: 'Was beobachtete Ludwig Koch unterhalb von etwa 50 Buchstaben pro Minute?', a: 'Die Zeichen zerfallen in einzelne Töne; erst darüber hört man sie als Klanggestalt.', at: 'Klanggestalt' },
-      { q: 'Mit welchem Tempo übt man nach Koch?', a: 'Von Anfang an im Zieltempo; Koch nutzte 12 WpM, heute oft 15 bis 20 WpM.', at: 'Von Anfang an im Zieltempo' },
-      { q: 'Wann kommt bei der Koch-Methode ein neues Zeichen dazu?', a: 'Wenn man die bisherigen zu etwa 90 % richtig erkennt.', at: '90 Prozent' },
-      { q: 'Mit welchen zwei Zeichen beginnt dieser Kurs – und warum passen sie?', a: 'K und M: beide beginnen lang, aber K hat ein „di“ in der Mitte und endet lang; M sind zwei lange Töne.', at: 'K und M passen gut zusammen' },
-      { q: 'Wie klingt M?', a: 'dah-dah (– –)', at: 'zwei lange Töne' },
-      { q: 'Was tun, wenn man beim Hören mitzählt?', a: 'Entspannen und das Motiv wirken lassen; lieber schnell und falsch antworten als langsam und gezählt.', at: 'Nicht zählen' },
-      { q: 'Wie übt man am wirksamsten?', a: 'In kurzen Einheiten von 10 bis 15 Minuten, möglichst täglich.', at: 'kurzen Einheiten' }
+      { q: 'Warum führt langsames Lernen mit Zählen in eine Falle?', kurz: 'Bei höherem Tempo klappt Zählen nicht mehr – man lernt neu', wahl: ['Langsames Hören ermüdet das Ohr zu schnell', 'Beim Zählen verwechselt man Punkte und Pausen'], a: 'Wird es schneller, funktioniert das Zählen nicht mehr – man muss neu lernen und bleibt oft lange bei einem Tempo stecken.', at: 'Zählen nicht mehr' },
+      { q: 'Was beobachtete Ludwig Koch unterhalb von etwa 50 Buchstaben pro Minute?', kurz: 'Zeichen zerfallen in einzelne Töne', wahl: ['Zeichen verschmelzen zu einer Klanggestalt', 'Punkte und Striche klingen gleich lang'], a: 'Die Zeichen zerfallen in einzelne Töne; erst darüber hört man sie als Klanggestalt.', at: 'Klanggestalt' },
+      { q: 'Mit welchem Tempo übt man nach Koch?', kurz: 'Von Anfang an im Zieltempo', wahl: ['Erst ganz langsam, dann schneller', 'Möglichst schnell, über dem Zieltempo'], a: 'Von Anfang an im Zieltempo; Koch nutzte 12 WpM, heute oft 15 bis 20 WpM.', at: 'Von Anfang an im Zieltempo' },
+      { q: 'Wann kommt bei der Koch-Methode ein neues Zeichen dazu?', kurz: 'Ab etwa 90 % richtig', wahl: ['Ab etwa 50 % richtig', 'Jeden Tag eins, egal wie gut'], a: 'Wenn man die bisherigen zu etwa 90 % richtig erkennt.', at: '90 Prozent' },
+      { q: 'Mit welchen zwei Zeichen beginnt dieser Kurs – und warum passen sie?', a: 'K und M: beide beginnen lang, aber K hat ein „di“ in der Mitte und endet lang; M sind zwei lange Töne.', svg: App.morseBild.paar('M', 'K', 'gleicher Anfang, K hat ein di'), at: 'K und M passen gut zusammen' },
+      { q: 'Wie klingt M?', kurz: 'dah-dah', wahl: ['di-dit', 'dah-di-dah'], a: 'dah-dah (– –)', svg: App.morseBild.zeit('M', { marks: 'silben' }), at: 'zwei lange Töne' },
+      { q: 'Was tun, wenn man beim Hören mitzählt?', kurz: 'Entspannen, aufs Motiv hören, lieber schnell antworten', wahl: ['Tempo senken, bis das Zählen sicher klappt', 'Punkte und Striche mitschreiben, dann zählen'], a: 'Entspannen und das Motiv wirken lassen; lieber schnell und falsch antworten als langsam und gezählt.', at: 'Nicht zählen' },
+      { q: 'Wie übt man am wirksamsten?', kurz: '10 bis 15 Minuten, möglichst täglich', wahl: ['Einmal pro Woche zwei Stunden', 'Jeden Tag eine Stunde am Stück'], a: 'In kurzen Einheiten von 10 bis 15 Minuten, möglichst täglich.', at: 'kurzen Einheiten' }
     ],
     quiz: [
       { q: 'Wo entstand Ludwig Kochs Untersuchung von 1936?', o: ['MIT, Boston', 'TH Braunschweig', 'Universität Wien', 'Bell Labs'], a: 1, e: 'Als Doktorarbeit am Psychologischen Institut der TH Braunschweig.' },
@@ -461,13 +461,13 @@ App.addWeek({
       { t: 'Long Island CW Club: The Koch Method', u: 'https://longislandcwclub.org/the-koch-method/' }
     ],
     cards: [
-      { q: 'Wie klingt R – und wie hängt es mit K zusammen?', a: 'di-dah-dit (· – ·); genau das Gegenteil von K (dah-di-dah).', at: 'umgedrehte K' },
-      { q: 'Woran unterscheidest du S und U?', a: 'Am Ende: S endet kurz (di-di-dit), U endet lang (di-di-dah).', at: 'entscheidend ist das Ende' },
-      { q: 'Wie klingt U?', a: 'di-di-dah (· · –)', at: 'di-di-dah' },
-      { q: 'Was bedeutet R im Funkverkehr?', a: '„Verstanden“ – vom englischen received.', at: 'verstanden' },
-      { q: 'Warum sinkt die Quote nach einem neuen Zeichen erst einmal?', a: 'Das neue Zeichen ist noch unsicher und kann mit alten verwechselt werden – das ist normal und gehört zur Methode.', at: 'Quote erst einmal nach unten' },
-      { q: 'Wann lernt das Ohr nach einem Fehler am meisten?', a: 'Wenn das richtige Zeichen noch einmal vorgespielt wird – dann genau hinhören.', at: 'lernt das Ohr am meisten' },
-      { q: 'Wie wird SOS gesendet?', a: 'Als ein einziges Zeichen ohne Pausen zwischen den Buchstaben: di-di-dit dah-dah-dah di-di-dit.', at: 'ohne Pausen zwischen den Buchstaben' },
+      { q: 'Wie klingt R – und wie hängt es mit K zusammen?', kurz: 'di-dah-dit – das Gegenteil von K', wahl: ['dah-di-dah – genau wie K', 'di-di-dah – wie U'], a: 'di-dah-dit (· – ·); genau das Gegenteil von K (dah-di-dah).', svg: App.morseBild.paar('K', 'R', 'genau umgekehrt'), at: 'umgedrehte K' },
+      { q: 'Woran unterscheidest du S und U?', kurz: 'Am Ende: S endet kurz, U endet lang', wahl: ['Am Anfang: S beginnt kurz, U beginnt lang', 'In der Mitte: U hat dort einen langen Ton'], a: 'Am Ende: S endet kurz (di-di-dit), U endet lang (di-di-dah).', svg: App.morseBild.paar('S', 'U', 'nur das Ende ist anders'), at: 'entscheidend ist das Ende' },
+      { q: 'Wie klingt U?', kurz: 'di-di-dah', wahl: ['di-di-dit', 'dah-di-dit'], a: 'di-di-dah (· · –)', svg: App.morseBild.zeit('U', { marks: 'silben' }), at: 'di-di-dah' },
+      { q: 'Was bedeutet R im Funkverkehr?', kurz: '„Verstanden“', wahl: ['„Ruhe bitte“', '„Bitte wiederholen“'], a: '„Verstanden“ – vom englischen received.', at: 'verstanden' },
+      { q: 'Warum sinkt die Quote nach einem neuen Zeichen erst einmal?', kurz: 'Das neue Zeichen ist unsicher und wird verwechselt – normal', wahl: ['Das Tempo steigt mit jedem neuen Zeichen', 'Man hat zu lange geübt und ist müde'], a: 'Das neue Zeichen ist noch unsicher und kann mit alten verwechselt werden – das ist normal und gehört zur Methode.', at: 'Quote erst einmal nach unten' },
+      { q: 'Wann lernt das Ohr nach einem Fehler am meisten?', kurz: 'Wenn das richtige Zeichen nochmal erklingt', wahl: ['Wenn man den Fehler aufschreibt', 'Wenn man das Zeichen selbst tippt'], a: 'Wenn das richtige Zeichen noch einmal vorgespielt wird – dann genau hinhören.', at: 'lernt das Ohr am meisten' },
+      { q: 'Wie wird SOS gesendet?', kurz: 'Als ein Zeichen ohne Buchstabenpausen', wahl: ['Als drei Zeichen mit normalen Pausen', 'Als drei Zeichen mit Wortpausen'], a: 'Als ein einziges Zeichen ohne Pausen zwischen den Buchstaben: di-di-dit dah-dah-dah di-di-dit.', at: 'ohne Pausen zwischen den Buchstaben' },
       { q: 'Welche Silbe betonst du bei K, R und U?', a: 'K: DAH-di-DAH (Anfang und Ende), R: di-DAH-dit (Mitte), U: di-di-DAH (Schluss).', at: 'mit Betonung' }
     ],
     quiz: [
@@ -508,14 +508,14 @@ App.addWeek({
       { t: 'LCWO-Forum: What should I reduce? (Erfahrungen mit Zeichen- und Gesamttempo)', u: 'https://lcwo.net/forum/987/What-should-I-reduce' }
     ],
     cards: [
-      { q: 'Wie klingt A?', a: 'di-dah (· –) – kurz, dann lang, wie „a-ha“.', at: 'di-dah' },
-      { q: 'Woran unterscheidest du A und R?', a: 'R hat nach dem dah noch ein kurzes dit; folgt auf das dah eine Pause, war es ein A.', at: 'zusätzlichen kurzen Ton' },
-      { q: 'Warum übt man mit Gruppen aus zufälligen Zeichen?', a: 'Sie haben keinen Sinn – man kann nichts erraten, jedes Zeichen muss wirklich gehört werden.', at: 'nichts erraten' },
-      { q: 'Woher kommt die Fünf bei den Übungsgruppen?', a: 'Aus der Telegrafie, wo verschlüsselte Nachrichten in Fünfergruppen liefen; auch ein Normwort hat fünf Buchstaben.', at: 'Fünfergruppen übertragen' },
-      { q: 'Was tust du, wenn du ein Zeichen nicht erkennst?', a: 'Auslassen und sofort auf das nächste konzentrieren – sonst verpasst man meist auch die folgenden.', at: 'lass es aus' },
-      { q: 'Ab welcher Quote darfst du ein neues Zeichen dazunehmen?', a: 'Ab etwa 90 % richtig.', at: '90 % oder darüber' },
-      { q: 'Wann wurde das Morsen im Seefunk abgelöst – und wodurch?', a: 'Am 1. Februar 1999 durch das satellitengestützte Notrufsystem GMDSS.', at: '1. Februar 1999' },
-      { q: 'Welche Zeichen kommen in Woche 2?', a: 'P, T, L, O, W, I und der Punkt.', at: 'P, T, L, O, W, I' },
+      { q: 'Wie klingt A?', kurz: 'di-dah', wahl: ['dah-dit', 'di-dah-dit'], a: 'di-dah (· –) – kurz, dann lang, wie „a-ha“.', at: 'di-dah' },
+      { q: 'Woran unterscheidest du A und R?', kurz: 'R hat nach dem dah noch ein dit', wahl: ['R beginnt mit einem dah statt einem dit', 'R hat am Ende ein dah mehr'], svg: App.morseBild.paar('A', 'R', 'R hat am Ende ein dit mehr'), a: 'R hat nach dem dah noch ein kurzes dit; folgt auf das dah eine Pause, war es ein A.', at: 'zusätzlichen kurzen Ton' },
+      { q: 'Warum übt man mit Gruppen aus zufälligen Zeichen?', kurz: 'Weil man nichts erraten kann, nur hören', wahl: ['Sie sind leichter zu merken als Wörter', 'So lernt man nebenbei häufige Abkürzungen'], a: 'Sie haben keinen Sinn – man kann nichts erraten, jedes Zeichen muss wirklich gehört werden.', at: 'nichts erraten' },
+      { q: 'Woher kommt die Fünf bei den Übungsgruppen?', kurz: 'Aus der Telegrafie mit verschlüsselten Fünfergruppen', wahl: ['Aus der Zahl der Finger an der Morsetaste', 'Weil kein Morsezeichen mehr als fünf Elemente hat'], a: 'Aus der Telegrafie, wo verschlüsselte Nachrichten in Fünfergruppen liefen; auch ein Normwort hat fünf Buchstaben.', at: 'Fünfergruppen übertragen' },
+      { q: 'Was tust du, wenn du ein Zeichen nicht erkennst?', kurz: 'Auslassen und aufs nächste Zeichen konzentrieren', wahl: ['Kurz innehalten und das Zeichen im Kopf nachspielen', 'Ein ähnlich klingendes Zeichen raten'], a: 'Auslassen und sofort auf das nächste konzentrieren – sonst verpasst man meist auch die folgenden.', at: 'lass es aus' },
+      { q: 'Ab welcher Quote darfst du ein neues Zeichen dazunehmen?', kurz: 'Ab etwa 90 % richtig', wahl: ['Ab etwa 50 % richtig', 'Erst bei 100 %, ganz ohne Fehler'], a: 'Ab etwa 90 % richtig.', at: '90 % oder darüber' },
+      { q: 'Wann wurde das Morsen im Seefunk abgelöst – und wodurch?', kurz: '1999, durch das Satelliten-Notrufsystem GMDSS', wahl: ['1945, durch das Telefon', '2015, durch Smartphones'], a: 'Am 1. Februar 1999 durch das satellitengestützte Notrufsystem GMDSS.', at: '1. Februar 1999' },
+      { q: 'Welche Zeichen kommen in Woche 2?', kurz: 'P, T, L, O, W, I und der Punkt', wahl: ['E, N, I, T, A und das Komma', 'B, C, D, F, G und das Fragezeichen'], a: 'P, T, L, O, W, I und der Punkt.', at: 'P, T, L, O, W, I' },
       { q: 'Beim Morse-Hören: Warum lässt du ein Zeichen, das du nicht erkennst, sofort aus, statt darüber nachzudenken?', a: 'Während du grübelst, laufen die nächsten Zeichen weiter – leicht verpasst du dann auch die folgenden. Ein einzelner fehlender Buchstabe lässt sich oft aus dem Zusammenhang erschließen, mehrere hintereinander kaum.', at: 'lass es aus' }
     ],
     quiz: [
