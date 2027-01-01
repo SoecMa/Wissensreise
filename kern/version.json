@@ -1,8 +1,9 @@
 {
-  "version": "1.2.0",
-  "datum": "2026-12-28",
+  "version": "1.2.1",
+  "datum": "2027-01-01",
   "format": 1,
   "aenderungen": [
+    "1.2.1: Karten – nach „In der Lektion nachlesen“ und zurück bleibt die gewählte Antwort erhalten und „Weiter“ funktioniert wieder; die Zurück-Geste setzt die Runde fort, statt sie abzubrechen.",
     "1.2.0: Trainer-Kurse – Karte „Heute trainieren“ und eigene Trainingsseite (App.trainer), Übungsdaten synchronisiert über alle Geräte (App.uebung); Kursarten Wissen, Mischung, Trainer im Leitfaden; Morse-Beispiel mit Training in Runden (neues Zeichen, Verwechsler, Einzelzeichen, Fünfergruppen) und einzeln wählbaren Übungen; Wiederholungsrunden zu 10 Karten; Kartenübersicht und Durchblättern zeigen Bilder, Beschriftungen, Reihenfolgen und Auswahl.",
     "1.1.0: Karteikarten mit drei Knöpfen (Gewusst / Fast / Nicht gewusst), Nicht gewusst halbiert die Stufe; Runden: neue Karten zuerst, dann gemischt aus allen Stufen; neue Kartentypen: Antworten zur Auswahl (Stufe 0–2), Bild auf der Rückseite, Beschriften, Reihenfolge, Zeitstrahl; Raten vor der Lektion; Stupser vor neuen Lektionen bei vielen fälligen Karten; Probelauf in den Einstellungen; Pastellfarben für die Bewertung.",
     "1.0.1: Kasten „Besonderheit“ im Lexikon-Steckbrief kann Sprungziele haben (besonders als Liste von Satzgruppen { l, at, html }, wie absaetze). Einfacher Text bleibt gültig. Das ↗ hängt jetzt untrennbar am letzten Wort einer Satzgruppe.",
